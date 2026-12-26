@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import brandMark from "../../../public/favicon.svg";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, ClipboardCheck, FileText, FolderOpen, Gauge, House, Library, Menu, ShieldCheck, X, type LucideIcon } from "lucide-react";
@@ -34,7 +36,7 @@ export function SiteHeader({ initialEmail }: { initialEmail?: string | null }) {
     <>
       <header className="lab-topbar">
         <button type="button" ref={menuRef} className="lab-menu-toggle" aria-label={open ? (lang === "fr" ? "Fermer le menu" : "Close navigation") : (lang === "fr" ? "Ouvrir le menu" : "Open navigation")} aria-expanded={open} aria-controls="lab-navigation" onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
-        <Link href="/" className="lab-brand" onClick={() => setOpen(false)}><span className="lab-brand-mark"><ShieldCheck size={18} aria-hidden /></span><span>ISO 27001 Lab</span></Link>
+        <Link href="/" className="lab-brand" onClick={() => setOpen(false)}><Image src={brandMark} alt="" width={27} height={27} className="lab-brand-mark" loading="eager" unoptimized /><span>ISO 27001 <span className="lab-brand-qualifier">Lab</span></span></Link>
         <span className="lab-workspace-label"><LocalizedInline value={{en:"Information security / Training workspace",fr:"Sécurité de l'information / Espace d'apprentissage"}} /></span>
         <div className="lab-top-actions"><LanguageToggle /><AuthPanel initialEmail={initialEmail} /></div>
       </header>

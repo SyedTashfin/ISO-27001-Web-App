@@ -110,7 +110,8 @@
 .lab-shell { display: grid; grid-template-columns: 220px minmax(0,1fr); grid-template-rows: 52px minmax(calc(100vh - 52px),auto); }
 .lab-topbar { grid-column: 1/-1; position: sticky; top: 0; z-index: 40; display:flex; align-items:center; gap: 18px; padding: 0 18px; min-width:0; border-bottom:1px solid var(--lab-line); background:#121315; }
 .lab-brand { display:flex; align-items:center; gap:9px; font-size:14px; font-weight:650; white-space:nowrap; }
-.lab-brand-mark { display:grid; place-items:center; width:27px; height:27px; background:#adb7ed; color:#141622; border-radius:5px; }
+.lab-brand-mark { display:block; flex:none; width:27px; height:27px; }
+.lab-brand-qualifier { color:var(--lab-subtle); font-weight:550; }
 .lab-workspace-label { border-left:1px solid var(--border); padding-left: 18px; font-size:12px; color:var(--muted-foreground); }
 .lab-top-actions { margin-left:auto; display:flex; align-items:center; gap:8px; }
 .lab-menu-toggle { display:none; }
