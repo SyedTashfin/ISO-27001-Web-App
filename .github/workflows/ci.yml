@@ -39,9 +39,6 @@ jobs:
   dependency-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Until the initial baseline is triaged, expose findings without treating
-    # advisory service availability as a product quality gate.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -52,4 +49,12 @@ jobs:
       - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
         with:
           version: "11.25.0"
-      - run: pnpm audit --prod
+      # Retain the complete advisory report (including documented moderate
+      # development-only findings) and enforce both explicit security gates.
+      - name: Full lockfile advisory report
+        run: pnpm audit
+        continue-on-error: true
+      - name: Block any production dependency advisory
+        run: pnpm audit --prod
+      - name: Block high or critical development advisories
+        run: pnpm audit --audit-level high

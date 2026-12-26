@@ -60,7 +60,7 @@ Use the local guest mode to explore the learning modules, risk lab, control cata
 - React `19.2.4`
 - TypeScript `5.9.3`
 - Tailwind CSS `4.2.2`
-- shadcn/ui primitives
+- shadcn/ui primitives (source components and the MIT-licensed Tailwind variant CSS; the CLI is not a build dependency)
 - Framer Motion `12.38.0`
 - Lucide React `1.7.0`
 - Supabase SSR `0.9.0`
@@ -187,6 +187,12 @@ pnpm test
 ```
 
 The smoke suite starts the production build on loopback only. It checks learner routes, disabled content studio, guest-mode API responses, malformed requests and auth redirect confinement. It does not validate remote Supabase policies, authenticated sync or an external deployment.
+
+### Dependency security policy
+
+The build only needs the stylesheet previously imported from `shadcn/tailwind.css`, not the shadcn scaffolding CLI and its server/MCP dependencies. The exact `shadcn@4.1.1` CSS is vendored at `src/app/vendor/shadcn-tailwind.css` with its [MIT license](src/app/vendor/SHADCN-LICENSE.md); the original configuration remains available for explicitly reviewed component-generation work. No generator runs during normal builds.
+
+The full lockfile is audited in CI and the required checks block any known production dependency vulnerability and any high or critical advisory in the full graph. The full report remains visible even when moderate development findings exist. Current remaining findings are two moderate advisories on `minimatch@10.2.4`, used through `@typescript-eslint/typescript-estree` in lint tooling: [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4). Their published fixes require a new minimatch major; a forced major override could change glob semantics, so they are retained as tracked development-only risks until the parent dependency supports the fixed release. Do not equate an advisory scan with a penetration test or eliminate normal review of untrusted patches.
 
 ### Browser acceptance check (optional)
 
