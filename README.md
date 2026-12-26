@@ -2,9 +2,11 @@
 
 ISO 27001 Lab helps cybersecurity and governance learners practise turning security requirements into risk-treatment decisions, a Statement of Applicability, and audit evidence. English and French course content makes the same practical scenarios accessible to learners working across both languages. The core workspace, curriculum, lesson and checkpoint follow the language selector; some specialist labs retain English operational labels and bilingual reference text.
 
-Use the local guest mode to explore the learning modules, risk lab, control catalogue, audit drills and progress dashboard without an account or external database.
+**[Open the guest demo →](https://iso-27001-lab.vercel.app/)**
 
-**Status:** educational application; no currently verified public deployment. The previous employer-site route is not confirmed available. This is not a certification course, compliance audit or production ISMS, and it does not replace the official ISO/IEC standards.
+Explore the learning modules, risk lab, control catalogue, audit drills and progress dashboard without an account or external database. Checkpoints, practice results and drafts are stored in your browser in guest mode.
+
+**Status:** independently usable educational demonstration. The public personal deployment is verified in guest mode; it is not an employer production service, accredited certification course, compliance audit or production ISMS, and it does not replace the official ISO/IEC standards.
 
 ## Top-level information architecture
 
@@ -229,9 +231,9 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example/iso-27001-lab
 
 Build with the final base path and use the same configuration at runtime. Client-side API requests and auth callbacks use `withBasePath()`. When enabling Supabase, configure its public credentials and add the exact callback path to the auth allowlist. No hosted database or deployment is required for guest-mode verification.
 
-### Personal guest demo hosting (proposed, not deployed)
+### Personal guest demo hosting
 
-For a new standalone Vercel project owned by the personal account, the build root is the repository root (`.`), framework **Next.js**, Node.js **24**, install command `pnpm install --frozen-lockfile`, build command `pnpm build`, and the framework default output directory. Set `NEXT_TELEMETRY_DISABLED=1`, `ENABLE_CONTENT_STUDIO=false`, leave `NEXT_PUBLIC_BASE_PATH` unset for a standalone root, and set `NEXT_PUBLIC_SITE_URL` to the actual verified preview URL. Leave `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SUPABASE_ANON_KEY` unset or empty; do not attach a database, employer account/domain, secrets, or real learner records. This is a guest-mode educational demonstration only. The previous employer-site route is not an authorized release target.
+The personal demo runs on Vercel at [iso-27001-lab.vercel.app](https://iso-27001-lab.vercel.app/). To reproduce a standalone deployment, the build root is the repository root (`.`), framework **Next.js**, Node.js **24**, install command `pnpm install --frozen-lockfile`, build command `pnpm build`, and the framework default output directory. Set `NEXT_TELEMETRY_DISABLED=1`, `ENABLE_CONTENT_STUDIO=false`, leave `NEXT_PUBLIC_BASE_PATH` unset for a standalone root, and set `NEXT_PUBLIC_SITE_URL` to the actual deployment URL. Leave `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SUPABASE_ANON_KEY` unset or empty; do not attach a database, employer account/domain, secrets, or real learner records. This is a guest-mode educational demonstration only. The previous employer-site route is not an authorized release target.
 
 Verify the actual deployment at `/`, `/learn`, a module checkpoint, risk/SoA routes, mock exam, and `/dashboard`; `/admin` and `/content-studio` must return 404, guest POSTs return `local-only`, and no sign-in should be required for learning. Keep deployment status separate from local/CI verification. The App Router server routes (including dynamic risk/SoA and guest API endpoints) require a Next.js runtime; a direct GitHub Pages static export is not the existing application’s supported deployment path.
 
