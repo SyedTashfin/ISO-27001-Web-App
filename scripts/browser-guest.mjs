@@ -75,10 +75,8 @@ try {
       await page.getByRole("button",{name:"Mark for review",exact:true}).click(); await page.getByRole("button",{name:"Unmark review",exact:true}).waitFor();
       await page.getByRole("button",{name:"Next",exact:true}).click(); await expectText(page,"Question 2");
       await page.getByRole("button",{name:"Submit exam now",exact:true}).click(); await page.getByRole("heading",{name:"Detailed review"}).waitFor();
-      // Exercise actual accordion CSS transitions in the browser. The existing
-      // reduced-motion override has a Base UI transition-end issue on both builds;
-      // use normal motion here to test opening and fully closing the panel.
-      await page.emulateMedia({reducedMotion:"no-preference"});
+      // The guest suite runs with reduced motion; the review must still close.
+      // scripts/browser-accordion.mjs separately exercises both motion settings.
       const reviewTrigger = page.locator('[data-slot="accordion-trigger"]').first();
       await reviewTrigger.focus(); await page.keyboard.press("Enter");
       assert.equal(await reviewTrigger.getAttribute("aria-expanded"),"true");
@@ -87,7 +85,6 @@ try {
       await reviewTrigger.focus(); await page.keyboard.press("Space");
       assert.equal(await reviewTrigger.getAttribute("aria-expanded"),"false");
       await reviewPanel.waitFor({state:"hidden"});
-      await page.emulateMedia({reducedMotion:"reduce"});
       await page.reload({waitUntil:"networkidle"}); await expectText(page,"Latest signal");
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("iso27001-lab:mock-exam-sessions")||"[]").length),1);
       await assertNoOverflow(page,`${width} exam history`);

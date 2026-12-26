@@ -210,7 +210,13 @@ npm install --prefix "$PW_TMP" playwright@1.58.2
 PLAYWRIGHT_MODULE_PATH="$PW_TMP/node_modules/playwright" node scripts/browser-guest.mjs http://127.0.0.1:39847/
 ```
 
-This test is separate from the CI HTTP smoke suite. It assesses guest interactions, not authenticated syncing, real organizational records, or accreditation. For a prefixed build pass its local base URL, e.g. `http://127.0.0.1:39847/iso-27001-lab/`.
+This test is separate from the CI HTTP smoke suite. It assesses guest interactions, not authenticated syncing, real organizational records, or accreditation. For a prefixed build pass its local base URL, e.g. `http://127.0.0.1:39847/iso-27001-lab/`. The targeted exam-review regression additionally checks keyboard expansion/collapse with normal and reduced motion at mobile and desktop widths:
+
+```bash
+PLAYWRIGHT_MODULE_PATH="$PW_TMP/node_modules/playwright" node scripts/browser-accordion.mjs http://127.0.0.1:39847/
+```
+
+Reduced-motion users receive a non-animated accordion that fully removes collapsed explanations and retains keyboard focus. Normal-motion review transitions are unchanged.
 
 ## Deployment configuration
 
