@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { readFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() || "";
@@ -26,6 +27,23 @@ try {
     assert.equal(response.status, 200, route);
     assert.match(await response.text(), /ISO 27001 Lab/i, route);
   }
+  // The actual header asset and Next-generated tab metadata must both resolve
+  // under the configured base path and agree with the public compatibility icon.
+  const html = await (await get("/")).text();
+  const iconTag = html.match(/<link\b[^>]*\brel="icon"[^>]*>/)?.[0];
+  const brandTag = html.match(/<img\b[^>]*\bclass="lab-brand-mark"[^>]*>/)?.[0];
+  const iconHref = iconTag?.match(/\bhref="([^"]+)"/)?.[1];
+  const brandSrc = brandTag?.match(/\bsrc="([^"]+)"/)?.[1];
+  assert.match(brandTag ?? "", /\balt=""/, "brand image is decorative beside the wordmark");
+  assert.ok(iconHref && brandSrc, "missing favicon metadata or header brand asset");
+  const expectedMark = await readFile(new URL("../src/app/icon.svg", import.meta.url), "utf8");
+  for (const asset of [iconHref, brandSrc, basePath + "/favicon.svg"]) {
+    assert.ok(asset.startsWith(basePath + "/") && !asset.startsWith("//"), `${asset} outside app`);
+    const response = await fetch(origin + asset, { signal: AbortSignal.timeout(10000) });
+    assert.equal(response.status, 200, asset);
+    assert.match(response.headers.get("content-type") ?? "", /^image\/svg\+xml/);
+    assert.equal(await response.text(), expectedMark, `${asset} brand identity differs`);
+  }
   for (const route of ["/admin", "/content-studio"]) {
     assert.equal((await get(route)).status, 404, route);
   }
@@ -49,7 +67,7 @@ try {
     assert.ok([origin, "http://localhost:18121"].includes(target.origin));
     assert.equal(target.pathname, basePath + (next === "/dashboard" ? "/dashboard" : "/"));
   }
-  console.log("Guest smoke: routes, admin disabled, 3 API contracts and safe callback redirects passed.");
+  console.log("Guest smoke: routes, brand assets, admin disabled, 3 API contracts and safe callback redirects passed.");
 } finally {
   if (server.exitCode === null) {
     const exited = once(server, "exit");
