@@ -97,7 +97,13 @@
   h1, h2, h3, h4 { @apply font-heading; }
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
   ::selection { background: #505a87; color: white; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    /* Base UI detects both nonzero animation and transition durations as
+       conflicting. Fully disable panel motion so a closed review unmounts
+       and its content cannot remain visible with aria-expanded=false. */
+    [data-slot="accordion-content"] { animation: none !important; transition: none !important; }
+  }
 }
 
 /* Shared navigation and content panels are deliberately not cards: each has a job. */
