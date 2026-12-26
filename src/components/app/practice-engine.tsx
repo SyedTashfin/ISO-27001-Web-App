@@ -176,29 +176,29 @@ export function PracticeEngine() {
 
   return (
     <section className="grid gap-6 xl:grid-cols-[1.12fr_0.88fr]">
-      <div className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="rounded-md border border-border bg-card p-6 shadow-none">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Practice engine
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Mixed-format drills with adaptive focus
             </h3>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#c1c3ca]">
               The engine mixes multiple choice, true/false, matching, scenario classification,
               clause-control linking, and glossary recall. Recommended practice follows your
               weakest topic.
             </p>
           </div>
-          <div className="rounded-3xl border border-slate-200/80 bg-slate-50/80 p-4">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+          <div className="rounded-md border border-border bg-muted p-4">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Current recommendation
             </div>
-            <div className="mt-2 text-lg font-semibold text-slate-950">
+            <div className="mt-2 text-lg font-semibold text-foreground">
               {recommendedTopic ? practiceTopicLabels[recommendedTopic].en : "Balanced review"}
             </div>
-            <div className="text-sm text-slate-500">
+            <div className="text-sm text-muted-foreground">
               {recommendedTopic
                 ? practiceTopicLabels[recommendedTopic].fr
                 : "Aucune faiblesse dominante pour le moment"}
@@ -213,10 +213,10 @@ export function PracticeEngine() {
                 key={filter}
                 type="button"
                 className={cn(
-                  "rounded-full border px-3 py-2 text-sm transition",
+                  "rounded-md border px-3 py-2 text-sm transition",
                   activeFilter === filter
-                    ? "border-slate-950 bg-slate-950 text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white",
+                    ? "border-primary bg-[#303449] text-white"
+                    : "border-border bg-muted text-[#c1c3ca] hover:border-border hover:bg-card",
                 )}
                 onClick={() => setActiveFilter(filter)}
               >
@@ -231,12 +231,12 @@ export function PracticeEngine() {
         </div>
 
         {activeQuestion ? (
-          <article className="mt-6 rounded-[1.85rem] border border-slate-200/80 bg-slate-50/70 p-5">
+          <article className="mt-6 rounded-md border border-border bg-muted p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge className="rounded-full bg-slate-950 text-white">
+              <Badge className="rounded-md bg-[#303449] text-white">
                 {practiceTopicLabels[activeQuestion.topic].en}
               </Badge>
-              <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+              <Badge variant="outline" className="rounded-md border-border bg-card">
                 {activeQuestion.type}
               </Badge>
             </div>
@@ -260,7 +260,7 @@ export function PracticeEngine() {
             </div>
 
             <div className="mt-6">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Confidence
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -269,10 +269,10 @@ export function PracticeEngine() {
                     key={option.value}
                     type="button"
                     className={cn(
-                      "rounded-full border px-3 py-2 text-sm transition",
+                      "rounded-md border px-3 py-2 text-sm transition",
                       activeConfidence === option.value
-                        ? "border-sky-700 bg-sky-50 text-sky-900"
-                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                        ? "border-[#6675a9] bg-[#252c44] text-[#bfc9fa]"
+                        : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                     )}
                     onClick={() =>
                       setConfidenceByQuestion((current) => ({
@@ -290,13 +290,13 @@ export function PracticeEngine() {
             {submittedQuestionId === activeQuestion.id ? (
               <div
                 className={cn(
-                  "mt-6 rounded-2xl border p-4",
+                  "mt-6 rounded-md border p-4",
                   resolveCorrect(activeQuestion, activeAnswer)
-                    ? "border-emerald-200 bg-emerald-50/80"
-                    : "border-amber-200 bg-amber-50/80",
+                    ? "border-[#547c65] bg-[#203329]"
+                    : "border-[#8a7546] bg-[#322b20]",
                 )}
               >
-                <div className="text-sm font-medium text-slate-900">
+                <div className="text-sm font-medium text-foreground">
                   {resolveCorrect(activeQuestion, activeAnswer)
                     ? "Correct"
                     : "Review the reasoning"}
@@ -310,32 +310,32 @@ export function PracticeEngine() {
             ) : null}
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Button type="button" className="rounded-full" disabled={isPending} onClick={submitCurrentQuestion}>
+              <Button type="button" className="rounded-md" disabled={isPending} onClick={submitCurrentQuestion}>
                 Submit answer
               </Button>
-              <Button type="button" variant="outline" className="rounded-full" onClick={nextQuestion}>
+              <Button type="button" variant="outline" className="rounded-md" onClick={nextQuestion}>
                 Next question
                 <ArrowRight className="size-4" />
               </Button>
             </div>
           </article>
         ) : (
-          <div className="mt-6 rounded-[1.75rem] border border-dashed border-slate-300 bg-slate-50/70 p-6 text-sm text-slate-500">
+          <div className="mt-6 rounded-md border border-dashed border-border bg-muted p-6 text-sm text-muted-foreground">
             No questions match the current filter.
           </div>
         )}
       </div>
 
       <aside className="space-y-5">
-        <article className="rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <article className="rounded-md border border-border bg-card p-5 shadow-none">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Practice metrics
               </p>
-              <h4 className="mt-2 text-xl font-semibold text-slate-950">Progress and mastery</h4>
+              <h4 className="mt-2 text-xl font-semibold text-foreground">Progress and mastery</h4>
             </div>
-            <Gauge className="size-5 text-sky-700" />
+            <Gauge className="size-5 text-[#bfc9fa]" />
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-3 xl:grid-cols-1">
             <MetricCard label="Attempts" value={String(attempts.length)} />
@@ -344,14 +344,14 @@ export function PracticeEngine() {
           </div>
         </article>
 
-        <article className="rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <article className="rounded-md border border-border bg-card p-5 shadow-none">
           <div className="flex items-center gap-3">
-            <Brain className="size-5 text-slate-700" />
+            <Brain className="size-5 text-[#c1c3ca]" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Weak areas
               </p>
-              <h4 className="mt-2 text-xl font-semibold text-slate-950">
+              <h4 className="mt-2 text-xl font-semibold text-foreground">
                 Adaptive practice focus
               </h4>
             </div>
@@ -367,7 +367,7 @@ export function PracticeEngine() {
                 />
               ))
             ) : (
-              <p className="text-sm leading-6 text-slate-600">
+              <p className="text-sm leading-6 text-[#c1c3ca]">
                 Start answering questions and the engine will surface more clause, control, risk,
                 audit, or glossary practice where needed.
               </p>
@@ -375,14 +375,14 @@ export function PracticeEngine() {
           </div>
         </article>
 
-        <article className="rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <article className="rounded-md border border-border bg-card p-5 shadow-none">
           <div className="flex items-center gap-3">
-            <Target className="size-5 text-emerald-700" />
+            <Target className="size-5 text-[#a4d5ba]" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Strong topics
               </p>
-              <h4 className="mt-2 text-xl font-semibold text-slate-950">What is sticking</h4>
+              <h4 className="mt-2 text-xl font-semibold text-foreground">What is sticking</h4>
             </div>
           </div>
           <div className="mt-5 space-y-3">
@@ -396,7 +396,7 @@ export function PracticeEngine() {
                 />
               ))
             ) : (
-              <p className="text-sm leading-6 text-slate-600">
+              <p className="text-sm leading-6 text-[#c1c3ca]">
                 Strong topics appear after repeated correct answers.
               </p>
             )}
@@ -409,9 +409,9 @@ export function PracticeEngine() {
 
 function MetricCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3">
-      <div className="text-xs font-medium text-slate-500">{label}</div>
-      <div className="mt-2 text-2xl font-semibold text-slate-950">{value}</div>
+    <div className="rounded-md border border-border bg-muted p-3">
+      <div className="text-xs font-medium text-muted-foreground">{label}</div>
+      <div className="mt-2 text-2xl font-semibold text-foreground">{value}</div>
     </div>
   );
 }
@@ -426,16 +426,16 @@ function TopicAccuracyCard({
   attempts: number;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/70 p-4">
+    <div className="rounded-md border border-border bg-muted p-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="font-medium text-slate-950">{label.en}</div>
-          <div className="text-sm text-slate-500">{label.fr}</div>
+          <div className="font-medium text-foreground">{label.en}</div>
+          <div className="text-sm text-muted-foreground">{label.fr}</div>
         </div>
-        <div className="text-sm font-semibold text-slate-700">{accuracy}%</div>
+        <div className="text-sm font-semibold text-[#c1c3ca]">{accuracy}%</div>
       </div>
-      <Progress value={accuracy} className="mt-3 h-2.5 bg-slate-200" />
-      <div className="mt-2 text-xs text-slate-500">{attempts} attempts</div>
+      <Progress value={accuracy} className="mt-3 h-2.5 bg-[#34363f]" />
+      <div className="mt-2 text-xs text-muted-foreground">{attempts} attempts</div>
     </div>
   );
 }
@@ -457,10 +457,10 @@ function QuestionInput({
             key={String(value)}
             type="button"
             className={cn(
-              "rounded-full border px-4 py-2 text-sm transition",
+              "rounded-md border px-4 py-2 text-sm transition",
               answer === value
-                ? "border-slate-950 bg-slate-950 text-white"
-                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                ? "border-primary bg-[#303449] text-white"
+                : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
             )}
             onClick={() => onAnswerChange(value)}
           >
@@ -478,11 +478,11 @@ function QuestionInput({
     return (
       <div className="space-y-4">
         {question.prompts.map((prompt) => (
-          <div key={prompt.id} className="rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="text-sm font-medium text-slate-950">{prompt.label.en}</div>
-            <div className="text-sm text-slate-500">{prompt.label.fr}</div>
+          <div key={prompt.id} className="rounded-md border border-border bg-card p-4">
+            <div className="text-sm font-medium text-foreground">{prompt.label.en}</div>
+            <div className="text-sm text-muted-foreground">{prompt.label.fr}</div>
             <select
-              className="mt-3 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400"
+              className="mt-3 h-11 w-full rounded-md border border-border bg-card px-3 text-sm text-[#c1c3ca] outline-none transition focus:border-border"
               value={matchingAnswer[prompt.id] ?? ""}
               onChange={(event) =>
                 onAnswerChange({
@@ -509,7 +509,7 @@ function QuestionInput({
       <div className="space-y-4">
         <BilingualCopy
           value={question.caseContext}
-          containerClassName="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-none"
+          containerClassName="rounded-md border border-border bg-card p-4 shadow-none"
         />
         <div className="flex flex-wrap gap-2">
           {question.options.map((option) => (
@@ -517,10 +517,10 @@ function QuestionInput({
               key={option.id}
               type="button"
               className={cn(
-                "rounded-full border px-4 py-2 text-sm transition",
+                "rounded-md border px-4 py-2 text-sm transition",
                 answer === option.id
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
               )}
               onClick={() => onAnswerChange(option.id)}
             >
@@ -537,7 +537,7 @@ function QuestionInput({
       <div className="space-y-4">
         <BilingualCopy
           value={question.leftLabel}
-          containerClassName="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-none"
+          containerClassName="rounded-md border border-border bg-card p-4 shadow-none"
         />
         <div className="grid gap-3">
           {question.options.map((option) => (
@@ -545,10 +545,10 @@ function QuestionInput({
               key={option.id}
               type="button"
               className={cn(
-                "rounded-[1.5rem] border p-4 text-left transition",
+                "rounded-md border p-4 text-left transition",
                 answer === option.id
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-card hover:border-border hover:bg-muted",
               )}
               onClick={() => onAnswerChange(option.id)}
             >
@@ -564,9 +564,9 @@ function QuestionInput({
   if (question.type === "glossary-recall") {
     return (
       <div className="space-y-4">
-        <div className="rounded-[1.5rem] border border-slate-200 bg-white p-4">
-          <div className="text-xl font-semibold text-slate-950">{question.term.en}</div>
-          <div className="text-sm text-slate-500">{question.term.fr}</div>
+        <div className="rounded-md border border-border bg-card p-4">
+          <div className="text-xl font-semibold text-foreground">{question.term.en}</div>
+          <div className="text-sm text-muted-foreground">{question.term.fr}</div>
         </div>
         <div className="grid gap-3">
           {question.options.map((option) => (
@@ -574,10 +574,10 @@ function QuestionInput({
               key={option.id}
               type="button"
               className={cn(
-                "rounded-[1.5rem] border p-4 text-left transition",
+                "rounded-md border p-4 text-left transition",
                 answer === option.id
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-card hover:border-border hover:bg-muted",
               )}
               onClick={() => onAnswerChange(option.id)}
             >
@@ -597,10 +597,10 @@ function QuestionInput({
           key={option.id}
           type="button"
           className={cn(
-            "rounded-[1.5rem] border p-4 text-left transition",
+            "rounded-md border p-4 text-left transition",
             answer === option.id
-              ? "border-slate-950 bg-slate-950 text-white"
-              : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
+              ? "border-primary bg-[#303449] text-white"
+              : "border-border bg-card hover:border-border hover:bg-muted",
           )}
           onClick={() => onAnswerChange(option.id)}
         >

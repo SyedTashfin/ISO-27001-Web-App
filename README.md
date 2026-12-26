@@ -1,6 +1,6 @@
 # ISO 27001 Lab
 
-ISO 27001 Lab helps cybersecurity and governance learners practise turning security requirements into risk-treatment decisions, a Statement of Applicability, and audit evidence. The bilingual English/French interface makes the same practical scenarios accessible to learners working across both languages.
+ISO 27001 Lab helps cybersecurity and governance learners practise turning security requirements into risk-treatment decisions, a Statement of Applicability, and audit evidence. English and French course content makes the same practical scenarios accessible to learners working across both languages. The core workspace, curriculum, lesson and checkpoint follow the language selector; some specialist labs retain English operational labels and bilingual reference text.
 
 Use the local guest mode to explore the learning modules, risk lab, control catalogue, audit drills and progress dashboard without an account or external database.
 
@@ -21,10 +21,7 @@ Use the local guest mode to explore the learning modules, risk lab, control cata
 
 ## Product features
 
-- Three language modes:
-  - English only
-  - French only
-  - Dual side-by-side mode
+- English/French language selection for the core learning workspace, content and quizzes
 - Twelve guided learning modules from foundations through capstone simulation
 - Clause Explorer for clauses 4 to 10
 - Annex A control library with the full 93-control catalog in typed application seed data
@@ -34,7 +31,7 @@ Use the local guest mode to explore the learning modules, risk lab, control cata
 - Nonconformity Lab for major, minor, and observation classification
 - Compare page for ISO 27001, ISO 27002, ISO 19011, SOC 2, GDPR, and HIPAA
 - Glossary with bilingual terminology and audio-placeholder architecture
-- Dashboard with progress, strengths, weak areas, scenario completions, and readiness signals
+- Dashboard with progress, strengths, weak areas, saved scenario workspaces (including drafts), and a heuristic practice indicator
 - Admin / Content Studio for local draft-based bilingual content editing
 
 ## Routes
@@ -99,6 +96,7 @@ Use the local guest mode to explore the learning modules, risk lab, control cata
 | Typed bilingual content in TypeScript | Lessons, scenarios and controls can be validated at build time and used without a network or account. | Updating canonical lessons requires a code release; the content editor is draft-only. |
 | Browser-local learner state, optional Supabase sync | A new learner can practise immediately; authenticated flows can persist state across devices when configured. | Clearing browser storage can lose guest progress; authenticated sync and database policies need independent integration testing. |
 | Next.js App Router with root and base-path builds | One codebase supports standalone hosting and a prefixed deployment; tests exercise both. | The base path is fixed at build time and changing it requires a rebuild. |
+| Compact workbench and local state restoration | Grouped navigation and direct checkpoints reduce searching; practice studios restore browser state after hydration to avoid resetting drafts. | Guest state is browser-local and the interface is not a substitute for an instructor or certification body. |
 | Content Studio disabled by default | A public guest deployment has no content editing surface. | Enabling it is a local/trusted-environment feature, not a fully authenticated publishing workflow. |
 | Same-origin auth return paths and schema-validated APIs | Untrusted requests cannot select external callback destinations; malformed JSON gets a controlled response. | These are bounded checks, not a comprehensive application security assessment. |
 
@@ -190,6 +188,24 @@ pnpm test
 
 The smoke suite starts the production build on loopback only. It checks learner routes, disabled content studio, guest-mode API responses, malformed requests and auth redirect confinement. It does not validate remote Supabase policies, authenticated sync or an external deployment.
 
+### Browser acceptance check (optional)
+
+The repository also includes `scripts/browser-guest.mjs`, an isolated Playwright test against a built local guest instance. It checks learner routes at 320, 390, 768 and 1440 pixels, keyboard navigation and focus, quiz completion and reload, language switching, risk-register editing and persistence, SoA navigation, and a timed exam review. The script refuses remote targets and rejects external network requests. Browser dependencies are deliberately kept separate from the application runtime.
+
+```bash
+# Terminal 1: use an isolated guest build with no remote credentials.
+NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY= NEXT_PUBLIC_SUPABASE_ANON_KEY= ENABLE_CONTENT_STUDIO=false pnpm build
+NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY= NEXT_PUBLIC_SUPABASE_ANON_KEY= ENABLE_CONTENT_STUDIO=false pnpm start --hostname 127.0.0.1 --port 39847
+
+# Terminal 2: install the optional test browser into a temporary directory.
+PW_TMP=$(mktemp -d)
+npm install --prefix "$PW_TMP" playwright@1.58.2
+"$PW_TMP/node_modules/.bin/playwright" install chromium
+PLAYWRIGHT_MODULE_PATH="$PW_TMP/node_modules/playwright" node scripts/browser-guest.mjs http://127.0.0.1:39847/
+```
+
+This test is separate from the CI HTTP smoke suite. It assesses guest interactions, not authenticated syncing, real organizational records, or accreditation. For a prefixed build pass its local base URL, e.g. `http://127.0.0.1:39847/iso-27001-lab/`.
+
 ## Deployment configuration
 
 The application can run at a domain root or below a configured subpath. For a subpath build, set:
@@ -201,10 +217,16 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example/iso-27001-lab
 
 Build with the final base path and use the same configuration at runtime. Client-side API requests and auth callbacks use `withBasePath()`. When enabling Supabase, configure its public credentials and add the exact callback path to the auth allowlist. No hosted database or deployment is required for guest-mode verification.
 
+### Personal guest demo hosting (proposed, not deployed)
+
+For a new standalone Vercel project owned by the personal account, the build root is the repository root (`.`), framework **Next.js**, Node.js **24**, install command `pnpm install --frozen-lockfile`, build command `pnpm build`, and the framework default output directory. Set `NEXT_TELEMETRY_DISABLED=1`, `ENABLE_CONTENT_STUDIO=false`, leave `NEXT_PUBLIC_BASE_PATH` unset for a standalone root, and set `NEXT_PUBLIC_SITE_URL` to the actual verified preview URL. Leave `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SUPABASE_ANON_KEY` unset or empty; do not attach a database, employer account/domain, secrets, or real learner records. This is a guest-mode educational demonstration only. The previous employer-site route is not an authorized release target.
+
+Verify the actual deployment at `/`, `/learn`, a module checkpoint, risk/SoA routes, mock exam, and `/dashboard`; `/admin` and `/content-studio` must return 404, guest POSTs return `local-only`, and no sign-in should be required for learning. Keep deployment status separate from local/CI verification. The App Router server routes (including dynamic risk/SoA and guest API endpoints) require a Next.js runtime; a direct GitHub Pages static export is not the existing application’s supported deployment path.
+
 ## Fully implemented
 
 - App shell, navigation, and responsive bilingual UX
-- Home page with hero, CTA paths, module preview, and product positioning
+- Workbench home with a resumable curriculum queue, practical exercises and actual browser-local completion state
 - Twelve guided learning modules
 - Clause Explorer for clauses 4 to 10
 - Control Library UI backed by the full 93-control typed catalog

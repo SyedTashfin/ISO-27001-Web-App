@@ -126,17 +126,17 @@ export function AuditSimulator() {
 
   return (
     <section className="space-y-6">
-      <div className="rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="rounded-md border border-border bg-card p-5 shadow-none">
         <div className="flex flex-wrap gap-2">
           {(["internal", "external"] as const).map((value) => (
             <button
               key={value}
               type="button"
               className={cn(
-                "rounded-full border px-4 py-2 text-sm transition",
+                "rounded-md border px-4 py-2 text-sm transition",
                 mode === value
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-muted text-[#c1c3ca] hover:border-border hover:bg-card",
               )}
               onClick={() => setMode(value)}
             >
@@ -166,17 +166,17 @@ export function AuditSimulator() {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[1.12fr_0.88fr]">
-        <div className="space-y-4 rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <div className="space-y-4 rounded-md border border-border bg-card p-6 shadow-none">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                 Audit exercises
               </p>
-              <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+              <h3 className="mt-2 text-2xl font-semibold text-foreground">
                 Evidence, clause impact, and finding classification
               </h3>
             </div>
-            <Scale className="size-5 text-sky-700" />
+            <Scale className="size-5 text-[#bfc9fa]" />
           </div>
 
           {auditExercises.map((exercise, index) => {
@@ -191,13 +191,13 @@ export function AuditSimulator() {
             return (
               <article
                 key={exercise.id}
-                className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/70 p-4"
+                className="rounded-md border border-border bg-muted p-4"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+                  <Badge variant="outline" className="rounded-md border-border bg-card">
                     Case {index + 1}
                   </Badge>
-                  <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+                  <Badge variant="outline" className="rounded-md border-border bg-card">
                     Mode {mode}
                   </Badge>
                 </div>
@@ -212,22 +212,22 @@ export function AuditSimulator() {
                   <BilingualCopy value={exercise.context} />
                 </div>
 
-                <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <div className="mt-4 rounded-md border border-border bg-card p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     What evidence would you ask for?
                   </div>
-                  <ul className="mt-3 space-y-2 text-sm text-slate-700">
+                  <ul className="mt-3 space-y-2 text-sm text-[#c1c3ca]">
                     {exercise.evidence.map((item) => (
                       <li key={item.en}>
-                        <span className="font-medium text-slate-950">{item.en}</span>
-                        <span className="text-slate-400"> / {item.fr}</span>
+                        <span className="font-medium text-foreground">{item.en}</span>
+                        <span className="text-muted-foreground"> / {item.fr}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <div className="mt-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Which clause is affected?
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -236,10 +236,10 @@ export function AuditSimulator() {
                         key={option}
                         type="button"
                         className={cn(
-                          "rounded-full border px-3 py-2 text-sm transition",
+                          "rounded-md border px-3 py-2 text-sm transition",
                           answer?.clause === option
-                            ? "border-sky-700 bg-sky-50 text-sky-900"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50",
+                            ? "border-[#6675a9] bg-[#252c44] text-[#bfc9fa]"
+                            : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                         )}
                         onClick={() =>
                           setAnswers((current) => ({
@@ -258,7 +258,7 @@ export function AuditSimulator() {
                 </div>
 
                 <div className="mt-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Is this major, minor, or an observation?
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -267,10 +267,10 @@ export function AuditSimulator() {
                         key={option.value}
                         type="button"
                         className={cn(
-                          "rounded-full border px-3 py-2 text-sm transition",
+                          "rounded-md border px-3 py-2 text-sm transition",
                           answer?.severity === option.value
-                            ? "border-slate-950 bg-slate-950 text-white"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50",
+                            ? "border-primary bg-[#303449] text-white"
+                            : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                         )}
                         onClick={() =>
                           setAnswers((current) => ({
@@ -292,13 +292,13 @@ export function AuditSimulator() {
                   <div className="mt-5 space-y-3">
                     <div
                       className={cn(
-                        "rounded-2xl border p-4",
+                        "rounded-md border p-4",
                         clauseCorrect && severityCorrect
-                          ? "border-emerald-200 bg-emerald-50/80"
-                          : "border-amber-200 bg-amber-50/80",
+                          ? "border-[#547c65] bg-[#203329]"
+                          : "border-[#8a7546] bg-[#322b20]",
                       )}
                     >
-                      <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
+                      <div className="flex items-center gap-2 text-sm font-medium text-foreground">
                         <CheckCircle2 className="size-4" />
                         {clauseCorrect && severityCorrect
                           ? "Reasoning aligned"
@@ -310,11 +310,11 @@ export function AuditSimulator() {
                         containerClassName="mt-3 border-0 bg-transparent p-0 shadow-none"
                       />
                     </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
-                      <div className="font-medium text-slate-950">
+                    <div className="rounded-md border border-border bg-card p-4 text-sm text-[#c1c3ca]">
+                      <div className="font-medium text-foreground">
                         What follow-up question would an auditor ask?
                       </div>
-                      <p className="mt-2 leading-6 text-slate-600">
+                      <p className="mt-2 leading-6 text-[#c1c3ca]">
                         {exerciseMeta[exercise.id]?.followUpQuestion}
                       </p>
                     </div>
@@ -325,31 +325,31 @@ export function AuditSimulator() {
           })}
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button type="button" disabled={isPending} className="rounded-full" onClick={handleSubmit}>
+            <Button type="button" disabled={isPending} className="rounded-md" onClick={handleSubmit}>
               Submit audit review
             </Button>
             {submitted ? (
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-[#c1c3ca]">
                 Score {score}/{auditExercises.length * 2}
               </p>
             ) : null}
           </div>
         </div>
 
-        <div className="space-y-4 rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <div className="space-y-4 rounded-md border border-border bg-card p-6 shadow-none">
           <div className="flex items-center gap-3">
-            <FileSearch className="size-5 text-slate-700" />
+            <FileSearch className="size-5 text-[#c1c3ca]" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                 Severity guide
               </p>
-              <h3 className="mt-2 text-xl font-semibold text-slate-950">
+              <h3 className="mt-2 text-xl font-semibold text-foreground">
                 What auditors typically mean
               </h3>
             </div>
           </div>
-          <div className="rounded-[1.75rem] border border-rose-200 bg-rose-50/70 p-4">
-            <div className="text-sm font-semibold uppercase tracking-[0.18em] text-rose-800">
+          <div className="rounded-md border border-[#9a6865] bg-[#362628] p-4">
+            <div className="text-sm font-semibold uppercase tracking-normal text-[#efb3ad]">
               Major nonconformity
             </div>
             <BilingualCopy
@@ -358,8 +358,8 @@ export function AuditSimulator() {
               containerClassName="mt-3 border-0 bg-transparent p-0 shadow-none"
             />
           </div>
-          <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50/80 p-4">
-            <div className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-800">
+          <div className="rounded-md border border-[#8a7546] bg-[#322b20] p-4">
+            <div className="text-sm font-semibold uppercase tracking-normal text-[#e4d3ae]">
               Minor nonconformity
             </div>
             <BilingualCopy
@@ -368,8 +368,8 @@ export function AuditSimulator() {
               containerClassName="mt-3 border-0 bg-transparent p-0 shadow-none"
             />
           </div>
-          <div className="rounded-[1.75rem] border border-sky-200 bg-sky-50/80 p-4">
-            <div className="text-sm font-semibold uppercase tracking-[0.18em] text-sky-800">
+          <div className="rounded-md border border-[#6675a9] bg-[#252c44] p-4">
+            <div className="text-sm font-semibold uppercase tracking-normal text-[#bfc9fa]">
               Observation
             </div>
             <BilingualCopy
@@ -392,9 +392,9 @@ function ModeCard({
   body: string;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
-      <div className="text-sm font-semibold text-slate-950">{title}</div>
-      <div className="mt-2 text-sm leading-6 text-slate-600">{body}</div>
+    <div className="rounded-md border border-border bg-muted p-4">
+      <div className="text-sm font-semibold text-foreground">{title}</div>
+      <div className="mt-2 text-sm leading-6 text-[#c1c3ca]">{body}</div>
     </div>
   );
 }

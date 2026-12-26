@@ -14,10 +14,10 @@ export default async function ControlLibraryPage({ searchParams }: ControlLibrar
   const { control } = await searchParams;
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
-        <Badge className="rounded-full bg-slate-950 text-white">Control library</Badge>
-        <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950">
+    <main className="lab-page">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
+        <Badge className="rounded-md bg-[#303449] text-white">Control library</Badge>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
           Explore all 93 Annex A controls with business meaning and audit relevance
         </h1>
         <BilingualCopy
@@ -33,14 +33,14 @@ export default async function ControlLibraryPage({ searchParams }: ControlLibrar
         {annexAPracticalCards.map((card) => (
           <article
             key={card.title.en}
-            className="rounded-[1.75rem] border border-white/70 bg-white/82 p-5 shadow-[0_28px_72px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-5 shadow-none"
           >
-            <div className="text-sm font-semibold text-slate-950">{card.title.en}</div>
-            <div className="text-sm text-slate-500">{card.title.fr}</div>
+            <div className="text-sm font-semibold text-foreground">{card.title.en}</div>
+            <div className="text-sm text-muted-foreground">{card.title.fr}</div>
             <BilingualCopy
               value={card.body}
               compact
-              containerClassName="mt-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4"
+              containerClassName="mt-4 rounded-md border border-border bg-muted p-4"
             />
           </article>
         ))}
@@ -50,16 +50,16 @@ export default async function ControlLibraryPage({ searchParams }: ControlLibrar
         {controlCategoryOverview.map((summary) => (
           <article
             key={summary.category}
-            className="rounded-[1.75rem] border border-white/70 bg-white/82 p-5 shadow-[0_28px_72px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-5 shadow-none"
           >
-            <div className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+            <div className="text-sm font-semibold uppercase tracking-normal text-muted-foreground">
               {summary.category}
             </div>
-            <div className="mt-2 text-4xl font-semibold text-slate-950">{summary.count}</div>
+            <div className="mt-2 text-4xl font-semibold text-foreground">{summary.count}</div>
             <BilingualCopy
               value={summary.businessLens}
               compact
-              containerClassName="mt-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4"
+              containerClassName="mt-4 rounded-md border border-border bg-muted p-4"
             />
           </article>
         ))}

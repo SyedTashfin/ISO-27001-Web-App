@@ -3,12 +3,16 @@
 import { useCallback, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { BookCheck, Brain, FileCheck2, Languages, Radar, Trophy } from "lucide-react";
 import { buildDashboardSnapshot, type DashboardSnapshot } from "@/lib/learning-insights";
-import { practiceTopicLabels } from "@/lib/platform-data";
+import { learningModules, practiceTopicLabels } from "@/lib/platform-data";
 import { storageKeys, subscribeToStorageKey } from "@/lib/storage";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 
-const emptySnapshot = buildDashboardSnapshot();
+const emptySnapshot: DashboardSnapshot = {
+  completedModules:0,inProgressModules:0,averageModuleProgress:0,quizHistoryCount:0,
+  weakTopics:[],strengths:[],savedScenarioWorkspaces:0,vocabularyProgress:0,readinessScore:0,
+  mockExamAttempts:0,latestMockExamScore:null,bestMockExamScore:null,
+};
 
 export function DashboardOverview() {
   const cachedRef = useRef<{ serialized: string; snapshot: DashboardSnapshot } | null>(null);
@@ -33,31 +37,31 @@ export function DashboardOverview() {
     <section className="space-y-6">
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
         <StatCard
-          icon={<BookCheck className="size-5 text-sky-700" />}
+          icon={<BookCheck className="size-5 text-[#bfc9fa]" />}
           label="Completed modules"
           value={String(snapshot.completedModules)}
           helper={`${snapshot.inProgressModules} in progress`}
         />
         <StatCard
-          icon={<Trophy className="size-5 text-amber-600" />}
-          label="Quiz history"
+          icon={<Trophy className="size-5 text-[#e4d3ae]" />}
+          label="Recorded checks"
           value={String(snapshot.quizHistoryCount)}
           helper="module and practice attempts"
         />
         <StatCard
-          icon={<Radar className="size-5 text-emerald-700" />}
-          label="Scenario completions"
-          value={String(snapshot.scenarioCompletions)}
-          helper="risk, SoA, audit, nonconformity"
+          icon={<Radar className="size-5 text-[#a4d5ba]" />}
+          label="Saved workspaces"
+          value={String(snapshot.savedScenarioWorkspaces)}
+          helper="drafts or submitted exercises"
         />
         <StatCard
-          icon={<Languages className="size-5 text-slate-700" />}
+          icon={<Languages className="size-5 text-[#c1c3ca]" />}
           label="Vocabulary progress"
           value={`${snapshot.vocabularyProgress}%`}
           helper="bilingual terminology growth"
         />
         <StatCard
-          icon={<FileCheck2 className="size-5 text-violet-700" />}
+          icon={<FileCheck2 className="size-5 text-[#d4c3f1]" />}
           label="Mock exams"
           value={String(snapshot.mockExamAttempts)}
           helper={
@@ -67,25 +71,25 @@ export function DashboardOverview() {
           }
         />
         <StatCard
-          icon={<Brain className="size-5 text-rose-700" />}
-          label="Readiness score"
+          icon={<Brain className="size-5 text-[#efb3ad]" />}
+          label="Practice indicator"
           value={`${snapshot.readinessScore}%`}
-          helper="overall operational learning signal"
+          helper="heuristic, not certification"
         />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.08fr_0.92fr]">
-        <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+        <article className="rounded-md border border-border bg-card p-6 shadow-none">
+          <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
             Readiness pulse
           </p>
-          <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+          <h3 className="mt-2 text-2xl font-semibold text-foreground">
             Learning momentum across modules and drills
           </h3>
           <div className="mt-6 grid gap-5 lg:grid-cols-2">
             <ProgressPanel
               label="Module completion"
-              value={snapshot.completedModules > 0 ? snapshot.readinessScore : 0}
+              value={Math.round(snapshot.completedModules / learningModules.length * 100)}
               helper={`${snapshot.completedModules} modules completed`}
             />
             <ProgressPanel
@@ -99,7 +103,7 @@ export function DashboardOverview() {
               helper="glossary and bilingual terminology"
             />
             <ProgressPanel
-              label="Final readiness score"
+              label="Practice indicator"
               value={snapshot.readinessScore}
               helper="combined module, drill, and vocab signal"
             />
@@ -107,11 +111,11 @@ export function DashboardOverview() {
         </article>
 
         <div className="space-y-6">
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Weak areas
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Where to focus next
             </h3>
             <div className="mt-5 space-y-3">
@@ -126,18 +130,18 @@ export function DashboardOverview() {
                   />
                 ))
               ) : (
-                <p className="text-sm leading-6 text-slate-600">
+                <p className="text-sm leading-6 text-[#c1c3ca]">
                   Start modules and practice drills to surface weak-topic recommendations here.
                 </p>
               )}
             </div>
           </article>
 
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Strengths
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Areas that are sticking
             </h3>
             <div className="mt-5 space-y-3">
@@ -152,7 +156,7 @@ export function DashboardOverview() {
                   />
                 ))
               ) : (
-                <p className="text-sm leading-6 text-slate-600">
+                <p className="text-sm leading-6 text-[#c1c3ca]">
                   Strength indicators appear after repeated correct practice answers.
                 </p>
               )}
@@ -190,15 +194,15 @@ function StatCard({
   helper: string;
 }) {
   return (
-    <article className="rounded-[1.75rem] border border-white/70 bg-white/82 p-5 shadow-[0_24px_72px_-48px_rgba(15,23,42,0.35)] backdrop-blur-sm">
+    <article className="rounded-md border border-border bg-card p-5 shadow-none">
       <div className="flex items-center justify-between gap-3">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           {label}
         </div>
         {icon}
       </div>
-      <div className="mt-3 text-3xl font-semibold text-slate-950">{value}</div>
-      <div className="mt-1 text-sm text-slate-500">{helper}</div>
+      <div className="mt-3 text-3xl font-semibold text-foreground">{value}</div>
+      <div className="mt-1 text-sm text-muted-foreground">{helper}</div>
     </article>
   );
 }
@@ -213,15 +217,15 @@ function ProgressPanel({
   helper: string;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
+    <div className="rounded-md border border-border bg-muted p-4">
       <div className="flex items-center justify-between gap-3">
-        <div className="text-sm font-medium text-slate-950">{label}</div>
-        <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+        <div className="text-sm font-medium text-foreground">{label}</div>
+        <Badge variant="outline" className="rounded-md border-border bg-card">
           {value}%
         </Badge>
       </div>
-      <Progress value={value} className="mt-4 h-2.5 bg-slate-200" />
-      <div className="mt-2 text-sm text-slate-500">{helper}</div>
+      <Progress value={value} className="mt-4 h-2.5 bg-[#34363f]" />
+      <div className="mt-2 text-sm text-muted-foreground">{helper}</div>
     </div>
   );
 }
@@ -238,23 +242,23 @@ function TopicCard({
   tone: "weak" | "strong";
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
+    <div className="rounded-md border border-border bg-muted p-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="font-medium text-slate-950">{label.en}</div>
-          <div className="text-sm text-slate-500">{label.fr}</div>
+          <div className="font-medium text-foreground">{label.en}</div>
+          <div className="text-sm text-muted-foreground">{label.fr}</div>
         </div>
         <Badge
           className={
             tone === "weak"
-              ? "rounded-full bg-amber-100 text-amber-900"
-              : "rounded-full bg-emerald-100 text-emerald-900"
+              ? "rounded-md bg-[#322b20] text-[#e4d3ae]"
+              : "rounded-md bg-[#203329] text-[#a4d5ba]"
           }
         >
           {accuracy}%
         </Badge>
       </div>
-      <div className="mt-3 text-sm text-slate-500">{attempts} attempts</div>
+      <div className="mt-3 text-sm text-muted-foreground">{attempts} attempts</div>
     </div>
   );
 }

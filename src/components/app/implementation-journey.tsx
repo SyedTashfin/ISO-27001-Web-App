@@ -68,22 +68,22 @@ export function ImplementationJourney() {
 
   return (
     <section className="space-y-6">
-      <div className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="rounded-md border border-border bg-card p-6 shadow-none">
         <div className="flex flex-wrap items-center gap-3">
-          <Badge className="rounded-full bg-slate-950 text-white">
+          <Badge className="rounded-md bg-[#303449] text-white">
             {implementationJourneyScenario.company}
           </Badge>
-          <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+          <Badge variant="outline" className="rounded-md border-border bg-muted">
             {implementationJourneyScenario.sector.en}
           </Badge>
-          <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+          <Badge variant="outline" className="rounded-md border-border bg-muted">
             {completionPercent}% complete
           </Badge>
         </div>
-        <h2 className="mt-4 text-3xl font-semibold text-slate-950">
+        <h2 className="mt-4 text-3xl font-semibold text-foreground">
           {implementationJourneyScenario.title.en}
         </h2>
-        <p className="mt-2 text-lg text-slate-500">{implementationJourneyScenario.title.fr}</p>
+        <p className="mt-2 text-lg text-muted-foreground">{implementationJourneyScenario.title.fr}</p>
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
           <BilingualCopy value={implementationJourneyScenario.driver} />
           <BilingualCopy value={implementationJourneyScenario.scope} />
@@ -92,16 +92,16 @@ export function ImplementationJourney() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[0.78fr_1.22fr]">
-        <aside className="space-y-4 rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <aside className="space-y-4 rounded-md border border-border bg-card p-5 shadow-none">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-2xl bg-slate-950 text-white">
+            <div className="flex size-10 items-center justify-center rounded-md bg-[#303449] text-white">
               <Route className="size-4" />
             </div>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+              <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                 Journey map
               </div>
-              <div className="text-sm text-slate-600">
+              <div className="text-sm text-[#c1c3ca]">
                 Twelve steps from context to continual improvement.
               </div>
             </div>
@@ -115,10 +115,10 @@ export function ImplementationJourney() {
                   key={step.id}
                   type="button"
                   className={cn(
-                    "w-full rounded-[1.5rem] border p-4 text-left transition",
+                    "w-full rounded-md border p-4 text-left transition",
                     activeStep?.id === step.id
-                      ? "border-slate-950 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-white",
+                      ? "border-primary bg-[#303449] text-white"
+                      : "border-border bg-muted hover:border-border hover:bg-card",
                   )}
                   onClick={() => setSelectedStepId(step.id)}
                 >
@@ -126,16 +126,16 @@ export function ImplementationJourney() {
                     <Badge
                       variant="outline"
                       className={cn(
-                        "rounded-full",
+                        "rounded-md",
                         activeStep?.id === step.id
-                          ? "border-white/30 bg-white/10 text-white"
-                          : "border-slate-200 bg-white text-slate-700",
+                          ? "border-border bg-card text-white"
+                          : "border-border bg-card text-[#c1c3ca]",
                       )}
                     >
                       Step {step.step}
                     </Badge>
                     {stepCompleted ? (
-                      <CheckCircle2 className="size-4 text-emerald-300" />
+                      <CheckCircle2 className="size-4 text-[#a4d5ba]" />
                     ) : (
                       <Circle className="size-4 opacity-50" />
                     )}
@@ -149,20 +149,20 @@ export function ImplementationJourney() {
         </aside>
 
         {activeStep ? (
-          <div className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+          <div className="space-y-5 rounded-md border border-border bg-card p-6 shadow-none">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+                <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                   Step {activeStep.step}
                 </div>
-                <h3 className="mt-2 text-3xl font-semibold text-slate-950">
+                <h3 className="mt-2 text-3xl font-semibold text-foreground">
                   {activeStep.title.en}
                 </h3>
-                <div className="text-lg text-slate-500">{activeStep.title.fr}</div>
+                <div className="text-lg text-muted-foreground">{activeStep.title.fr}</div>
               </div>
               <Button
                 type="button"
-                className="rounded-full"
+                className="rounded-md"
                 variant={isCompleted ? "outline" : "default"}
                 onClick={() => toggleComplete(activeStep.id)}
               >
@@ -171,8 +171,8 @@ export function ImplementationJourney() {
             </div>
 
             <div className="grid gap-4 lg:grid-cols-2">
-              <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <article className="rounded-md border border-border bg-muted p-4">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   Plain explanation
                 </div>
                 <BilingualCopy
@@ -180,8 +180,8 @@ export function ImplementationJourney() {
                   containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
                 />
               </article>
-              <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <article className="rounded-md border border-border bg-muted p-4">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   Professional explanation
                 </div>
                 <BilingualCopy
@@ -191,8 +191,8 @@ export function ImplementationJourney() {
               </article>
             </div>
 
-            <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-5">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <article className="rounded-md border border-border bg-card p-5">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Realistic example
               </div>
               <BilingualCopy
@@ -202,28 +202,28 @@ export function ImplementationJourney() {
             </article>
 
             <div className="grid gap-4 lg:grid-cols-2">
-              <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <article className="rounded-md border border-border bg-muted p-4">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   Evidence expectations
                 </div>
-                <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                   {activeStep.evidenceExpectations.map((item) => (
                     <li key={item.en}>
-                      <span className="font-medium text-slate-950">{item.en}</span>
-                      <span className="text-slate-400"> / {item.fr}</span>
+                      <span className="font-medium text-foreground">{item.en}</span>
+                      <span className="text-muted-foreground"> / {item.fr}</span>
                     </li>
                   ))}
                 </ul>
               </article>
-              <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <article className="rounded-md border border-border bg-muted p-4">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   Common mistakes
                 </div>
-                <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                   {activeStep.commonMistakes.map((item) => (
                     <li key={item.en}>
-                      <span className="font-medium text-slate-950">{item.en}</span>
-                      <span className="text-slate-400"> / {item.fr}</span>
+                      <span className="font-medium text-foreground">{item.en}</span>
+                      <span className="text-muted-foreground"> / {item.fr}</span>
                     </li>
                   ))}
                 </ul>
@@ -231,21 +231,21 @@ export function ImplementationJourney() {
             </div>
 
             <div className="grid gap-4 lg:grid-cols-[0.92fr_1.08fr]">
-              <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <article className="rounded-md border border-border bg-muted p-4">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   Expected outputs
                 </div>
-                <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                   {activeStep.outputs.map((item) => (
                     <li key={item.en}>
-                      <span className="font-medium text-slate-950">{item.en}</span>
-                      <span className="text-slate-400"> / {item.fr}</span>
+                      <span className="font-medium text-foreground">{item.en}</span>
+                      <span className="text-muted-foreground"> / {item.fr}</span>
                     </li>
                   ))}
                 </ul>
               </article>
-              <article className="rounded-[1.75rem] border border-slate-950 bg-slate-950 p-5 text-white">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">
+              <article className="rounded-md border border-primary bg-[#303449] p-5 text-white">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c1c3ca]">
                   Checkpoint
                 </div>
                 <BilingualCopy

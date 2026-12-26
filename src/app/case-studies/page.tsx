@@ -10,14 +10,14 @@ import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { WorkplacePhrasingPanel } from "@/components/app/workplace-phrasing-panel";
 
 const secondaryLinkClass =
-  "inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white/70 px-5 text-sm font-medium text-slate-700 transition hover:bg-white";
+  "inline-flex h-10 items-center justify-center rounded-md border border-border bg-card px-5 text-sm font-medium text-[#c1c3ca] transition hover:bg-card";
 
 export default function CaseStudiesPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
-        <Badge className="rounded-full bg-slate-950 text-white">Case studies</Badge>
-        <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950">
+    <main className="lab-page">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
+        <Badge className="rounded-md bg-[#303449] text-white">Case studies</Badge>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
           Realistic organizations, realistic audit patterns, and realistic implementation tradeoffs
         </h1>
         <BilingualCopy
@@ -33,10 +33,10 @@ export default function CaseStudiesPage() {
         {practicalLearningCards.map((card) => (
           <article
             key={card.title.en}
-            className="rounded-[1.75rem] border border-white/70 bg-white/82 p-5 shadow-[0_24px_72px_-48px_rgba(15,23,42,0.35)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-5 shadow-none"
           >
-            <div className="text-sm font-semibold text-slate-950">{card.title.en}</div>
-            <div className="text-sm text-slate-500">{card.title.fr}</div>
+            <div className="text-sm font-semibold text-foreground">{card.title.en}</div>
+            <div className="text-sm text-muted-foreground">{card.title.fr}</div>
             <BilingualCopy
               value={card.body}
               compact
@@ -48,10 +48,10 @@ export default function CaseStudiesPage() {
 
       <section className="mt-10 space-y-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
             Organizational scenarios
           </p>
-          <h2 className="mt-2 text-3xl font-semibold text-slate-950">
+          <h2 className="mt-2 text-3xl font-semibold text-foreground">
             Why real organizations pursue ISO 27001 and what their ISMS must solve
           </h2>
         </div>
@@ -59,19 +59,19 @@ export default function CaseStudiesPage() {
           {organizationalCaseStudies.map((study) => (
             <article
               key={study.id}
-              className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm"
+              className="rounded-md border border-border bg-card p-6 shadow-none"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <Badge className="rounded-full bg-slate-950 text-white">{study.company}</Badge>
-                <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+                <Badge className="rounded-md bg-[#303449] text-white">{study.company}</Badge>
+                <Badge variant="outline" className="rounded-md border-border bg-muted">
                   {study.sector.en}
                 </Badge>
-                <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+                <Badge variant="outline" className="rounded-md border-border bg-muted">
                   {study.location.en}
                 </Badge>
               </div>
-              <div className="mt-4 text-2xl font-semibold text-slate-950">{study.title.en}</div>
-              <div className="text-sm text-slate-500">{study.title.fr}</div>
+              <div className="mt-4 text-2xl font-semibold text-foreground">{study.title.en}</div>
+              <div className="text-sm text-muted-foreground">{study.title.fr}</div>
 
               <div className="mt-5 grid gap-4">
                 <BilingualCopy value={study.driver} />
@@ -80,8 +80,8 @@ export default function CaseStudiesPage() {
               </div>
 
               <div className="mt-5 grid gap-4 lg:grid-cols-2">
-                <article className="rounded-[1.5rem] border border-slate-200 bg-slate-50/75 p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-muted p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Scope focus
                   </div>
                   <BilingualCopy
@@ -90,15 +90,15 @@ export default function CaseStudiesPage() {
                     containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
                   />
                 </article>
-                <article className="rounded-[1.5rem] border border-slate-200 bg-slate-50/75 p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-muted p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Key risks
                   </div>
-                  <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                  <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                     {study.keyRisks.map((item) => (
                       <li key={item.en}>
-                        <span className="font-medium text-slate-950">{item.en}</span>
-                        <span className="text-slate-400"> / {item.fr}</span>
+                        <span className="font-medium text-foreground">{item.en}</span>
+                        <span className="text-muted-foreground"> / {item.fr}</span>
                       </li>
                     ))}
                   </ul>
@@ -106,28 +106,28 @@ export default function CaseStudiesPage() {
               </div>
 
               <div className="mt-4 grid gap-4 lg:grid-cols-2">
-                <article className="rounded-[1.5rem] border border-slate-200 bg-white p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-card p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Evidence priorities
                   </div>
-                  <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                  <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                     {study.evidencePriorities.map((item) => (
                       <li key={item.en}>
-                        <span className="font-medium text-slate-950">{item.en}</span>
-                        <span className="text-slate-400"> / {item.fr}</span>
+                        <span className="font-medium text-foreground">{item.en}</span>
+                        <span className="text-muted-foreground"> / {item.fr}</span>
                       </li>
                     ))}
                   </ul>
                 </article>
-                <article className="rounded-[1.5rem] border border-slate-200 bg-white p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-card p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Likely pitfalls
                   </div>
-                  <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                  <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                     {study.likelyPitfalls.map((item) => (
                       <li key={item.en}>
-                        <span className="font-medium text-slate-950">{item.en}</span>
-                        <span className="text-slate-400"> / {item.fr}</span>
+                        <span className="font-medium text-foreground">{item.en}</span>
+                        <span className="text-muted-foreground"> / {item.fr}</span>
                       </li>
                     ))}
                   </ul>
@@ -154,10 +154,10 @@ export default function CaseStudiesPage() {
       <section className="mt-10 space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Findings preview
             </p>
-            <h2 className="mt-2 text-3xl font-semibold text-slate-950">
+            <h2 className="mt-2 text-3xl font-semibold text-foreground">
               The nonconformity lab goes deeper into twenty realistic findings
             </h2>
           </div>
@@ -177,26 +177,26 @@ export default function CaseStudiesPage() {
           {nonconformityCaseStudies.slice(0, 6).map((item) => (
             <article
               key={item.id}
-              className="rounded-[1.75rem] border border-white/70 bg-white/82 p-5 shadow-[0_24px_72px_-48px_rgba(15,23,42,0.35)] backdrop-blur-sm"
+              className="rounded-md border border-border bg-card p-5 shadow-none"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <Badge className="rounded-full bg-slate-950 text-white">{item.classification}</Badge>
+                <Badge className="rounded-md bg-[#303449] text-white">{item.classification}</Badge>
                 {item.relatedClauses.slice(0, 1).map((clause) => (
                   <Badge
                     key={clause}
                     variant="outline"
-                    className="rounded-full border-slate-200 bg-slate-50"
+                    className="rounded-md border-border bg-muted"
                   >
                     Clause {clause}
                   </Badge>
                 ))}
               </div>
-              <div className="mt-4 text-lg font-semibold text-slate-950">{item.title.en}</div>
-              <div className="text-sm text-slate-500">{item.title.fr}</div>
+              <div className="mt-4 text-lg font-semibold text-foreground">{item.title.en}</div>
+              <div className="text-sm text-muted-foreground">{item.title.fr}</div>
               <BilingualCopy
                 value={item.scenario}
                 compact
-                containerClassName="mt-4 rounded-2xl border border-slate-200 bg-slate-50/75 p-4"
+                containerClassName="mt-4 rounded-md border border-border bg-muted p-4"
               />
             </article>
           ))}

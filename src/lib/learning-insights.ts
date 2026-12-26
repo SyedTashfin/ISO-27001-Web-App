@@ -63,7 +63,7 @@ export type DashboardSnapshot = {
     accuracy: number;
     attempts: number;
   }>;
-  scenarioCompletions: number;
+  savedScenarioWorkspaces: number;
   vocabularyProgress: number;
   readinessScore: number;
   mockExamAttempts: number;
@@ -165,7 +165,7 @@ export function buildDashboardSnapshot(): DashboardSnapshot {
 
   const { weakTopics, strengths } = getTopicAccuracy(practiceState.attempts);
 
-  const scenarioCompletions = Object.keys(simulations).filter((key) =>
+  const savedScenarioWorkspaces = Object.keys(simulations).filter((key) =>
     [
       "risk_lab",
       "soa_builder",
@@ -224,7 +224,7 @@ export function buildDashboardSnapshot(): DashboardSnapshot {
     quizHistoryCount,
     weakTopics: weakTopics.slice(0, 3),
     strengths: strengths.slice(0, 3),
-    scenarioCompletions,
+    savedScenarioWorkspaces,
     vocabularyProgress,
     readinessScore,
     mockExamAttempts: mockExamSessions.length,

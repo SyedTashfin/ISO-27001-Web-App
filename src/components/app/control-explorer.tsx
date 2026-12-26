@@ -61,16 +61,16 @@ export function ControlExplorer({ initialControlCode }: { initialControlCode?: s
 
   return (
     <section className="grid gap-6 xl:grid-cols-[0.84fr_1.16fr]">
-      <div className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="space-y-5 rounded-md border border-border bg-card p-5 shadow-none">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-2xl bg-slate-950 text-white">
+          <div className="flex size-10 items-center justify-center rounded-md bg-[#303449] text-white">
             <Search className="size-4" />
           </div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+            <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Search controls
             </div>
-            <div className="text-sm text-slate-600">
+            <div className="text-sm text-[#c1c3ca]">
               Filter by category, business theme, control type, or control wording.
             </div>
           </div>
@@ -88,10 +88,10 @@ export function ControlExplorer({ initialControlCode }: { initialControlCode?: s
               key={category}
               type="button"
               className={cn(
-                "rounded-full border px-3 py-2 text-sm transition",
+                "rounded-md border px-3 py-2 text-sm transition",
                 activeCategory === category
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-muted text-[#c1c3ca] hover:border-border hover:bg-card",
               )}
               onClick={() => setActiveCategory(category)}
             >
@@ -102,11 +102,11 @@ export function ControlExplorer({ initialControlCode }: { initialControlCode?: s
 
         <div className="grid gap-3 md:grid-cols-2">
           <label className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Business theme
             </span>
             <select
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400"
+              className="h-11 w-full rounded-md border border-border bg-card px-3 text-sm text-[#c1c3ca] outline-none transition focus:border-border"
               value={activeTheme}
               onChange={(event) => setActiveTheme(event.target.value)}
             >
@@ -118,11 +118,11 @@ export function ControlExplorer({ initialControlCode }: { initialControlCode?: s
             </select>
           </label>
           <label className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Control type
             </span>
             <select
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400"
+              className="h-11 w-full rounded-md border border-border bg-card px-3 text-sm text-[#c1c3ca] outline-none transition focus:border-border"
               value={activeType}
               onChange={(event) => setActiveType(event.target.value)}
             >
@@ -135,18 +135,18 @@ export function ControlExplorer({ initialControlCode }: { initialControlCode?: s
           </label>
         </div>
 
-        <div className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <div className="rounded-md border border-border bg-muted p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             <Filter className="size-3.5" />
             Filter result
           </div>
-          <div className="mt-3 text-3xl font-semibold text-slate-950">{filteredControls.length}</div>
-          <div className="text-sm text-slate-600">controls visible</div>
+          <div className="mt-3 text-3xl font-semibold text-foreground">{filteredControls.length}</div>
+          <div className="text-sm text-[#c1c3ca]">controls visible</div>
           {categorySummary ? (
             <BilingualCopy
               value={categorySummary.businessLens}
               compact
-              containerClassName="mt-4 rounded-2xl border border-slate-200 bg-white p-4"
+              containerClassName="mt-4 rounded-md border border-border bg-card p-4"
             />
           ) : null}
         </div>
@@ -157,10 +157,10 @@ export function ControlExplorer({ initialControlCode }: { initialControlCode?: s
               key={control.code}
               type="button"
               className={cn(
-                "w-full rounded-[1.5rem] border p-4 text-left transition",
+                "w-full rounded-md border p-4 text-left transition",
                 selectedControl?.code === control.code
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-card hover:border-border hover:bg-muted",
               )}
               onClick={() => setSelectedCode(control.code)}
             >
@@ -168,15 +168,15 @@ export function ControlExplorer({ initialControlCode }: { initialControlCode?: s
                 <Badge
                   variant="outline"
                   className={cn(
-                    "rounded-full",
+                    "rounded-md",
                     selectedControl?.code === control.code
-                      ? "border-white/30 bg-white/10 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-600",
+                      ? "border-border bg-card text-white"
+                      : "border-border bg-muted text-[#c1c3ca]",
                   )}
                 >
                   {control.code}
                 </Badge>
-                <span className="text-xs uppercase tracking-[0.18em] opacity-70">
+                <span className="text-xs uppercase tracking-normal opacity-70">
                   {control.controlType}
                 </span>
               </div>
@@ -196,35 +196,35 @@ export function ControlExplorer({ initialControlCode }: { initialControlCode?: s
 function ControlDetailPanel({ control }: { control?: ControlLibraryEntry }) {
   if (!control) {
     return (
-      <div className="rounded-[2rem] border border-dashed border-slate-300 bg-slate-50/70 p-8 text-sm text-slate-500">
+      <div className="rounded-md border border-dashed border-border bg-muted p-8 text-sm text-muted-foreground">
         No control matches the current filter.
       </div>
     );
   }
 
   return (
-    <div className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+    <div className="space-y-5 rounded-md border border-border bg-card p-6 shadow-none">
       <div className="flex flex-wrap items-center gap-3">
-        <Badge className="rounded-full bg-slate-950 text-white">{control.code}</Badge>
-        <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+        <Badge className="rounded-md bg-[#303449] text-white">{control.code}</Badge>
+        <Badge variant="outline" className="rounded-md border-border bg-muted">
           {control.category}
         </Badge>
-        <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+        <Badge variant="outline" className="rounded-md border-border bg-muted">
           {control.businessTheme.en}
         </Badge>
-        <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+        <Badge variant="outline" className="rounded-md border-border bg-muted">
           {control.controlType}
         </Badge>
       </div>
 
       <div>
-        <h3 className="text-3xl font-semibold text-slate-950">{control.name.en}</h3>
-        <p className="mt-2 text-lg text-slate-500">{control.name.fr}</p>
+        <h3 className="text-3xl font-semibold text-foreground">{control.name.en}</h3>
+        <p className="mt-2 text-lg text-muted-foreground">{control.name.fr}</p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <article className="rounded-md border border-border bg-muted p-4">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Short explanation
           </div>
           <BilingualCopy
@@ -233,8 +233,8 @@ function ControlDetailPanel({ control }: { control?: ControlLibraryEntry }) {
             containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
           />
         </article>
-        <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <article className="rounded-md border border-border bg-muted p-4">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Business meaning
           </div>
           <BilingualCopy
@@ -245,8 +245,8 @@ function ControlDetailPanel({ control }: { control?: ControlLibraryEntry }) {
         </article>
       </div>
 
-      <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-4">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+      <article className="rounded-md border border-border bg-card p-4">
+        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           Example implementation
         </div>
         <BilingualCopy
@@ -257,36 +257,36 @@ function ControlDetailPanel({ control }: { control?: ControlLibraryEntry }) {
       </article>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <article className="rounded-md border border-border bg-muted p-4">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Related risks
           </div>
-          <ul className="mt-4 space-y-3 text-sm text-slate-700">
+          <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
             {control.relatedRisks.map((risk) => (
               <li key={risk.en}>
-                <span className="font-medium text-slate-950">{risk.en}</span>
-                <span className="text-slate-400"> / {risk.fr}</span>
+                <span className="font-medium text-foreground">{risk.en}</span>
+                <span className="text-muted-foreground"> / {risk.fr}</span>
               </li>
             ))}
           </ul>
         </article>
-        <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <article className="rounded-md border border-border bg-muted p-4">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Related evidence
           </div>
-          <ul className="mt-4 space-y-3 text-sm text-slate-700">
+          <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
             {control.relatedEvidence.map((evidence) => (
               <li key={evidence.en}>
-                <span className="font-medium text-slate-950">{evidence.en}</span>
-                <span className="text-slate-400"> / {evidence.fr}</span>
+                <span className="font-medium text-foreground">{evidence.en}</span>
+                <span className="text-muted-foreground"> / {evidence.fr}</span>
               </li>
             ))}
           </ul>
         </article>
       </div>
 
-      <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+      <article className="rounded-md border border-border bg-muted p-4">
+        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           Related practice links
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -294,7 +294,7 @@ function ControlDetailPanel({ control }: { control?: ControlLibraryEntry }) {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+              className="rounded-md border border-border bg-card px-3 py-2 text-sm text-[#c1c3ca] transition hover:border-border hover:bg-muted"
             >
               {link.label.en}
             </Link>

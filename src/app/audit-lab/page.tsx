@@ -1,3 +1,4 @@
+import { LocalPractice } from "@/components/app/local-practice";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -5,14 +6,14 @@ import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { AuditSimulator } from "@/components/app/audit-simulator";
 
 const secondaryLinkClass =
-  "inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white/70 px-5 text-sm font-medium text-slate-700 transition hover:bg-white";
+  "inline-flex h-10 items-center justify-center rounded-md border border-border bg-card px-5 text-sm font-medium text-[#c1c3ca] transition hover:bg-card";
 
 export default function AuditLabPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
-        <Badge className="rounded-full bg-slate-950 text-white">Audit lab</Badge>
-        <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950">
+    <main className="lab-page">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
+        <Badge className="rounded-md bg-[#303449] text-white">Audit lab</Badge>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
           Learn internal audit, external audit, evidence review, and finding classification
         </h1>
         <BilingualCopy
@@ -41,12 +42,12 @@ export default function AuditLabPage() {
         ].map((item) => (
           <article
             key={item.title}
-            className="rounded-[1.75rem] border border-white/70 bg-white/82 p-5 shadow-[0_28px_72px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-5 shadow-none"
           >
-            <div className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+            <div className="text-sm font-semibold uppercase tracking-normal text-muted-foreground">
               {item.title}
             </div>
-            <div className="mt-3 text-base leading-7 text-slate-700">{item.text}</div>
+            <div className="mt-3 text-base leading-7 text-[#c1c3ca]">{item.text}</div>
           </article>
         ))}
       </section>
@@ -67,7 +68,7 @@ export default function AuditLabPage() {
       </section>
 
       <section className="mt-10">
-        <AuditSimulator />
+        <LocalPractice><AuditSimulator /></LocalPractice>
       </section>
     </main>
   );

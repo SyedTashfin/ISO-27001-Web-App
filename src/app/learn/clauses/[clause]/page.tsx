@@ -36,59 +36,59 @@ export default async function ClausePage({ params }: ClausePageProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
+    <main className="lab-page">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
         <div className="flex flex-wrap items-center gap-3">
-          <Badge className="rounded-full bg-slate-950 text-white">Clause {entry.clause}</Badge>
-          <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+          <Badge className="rounded-md bg-[#303449] text-white">Clause {entry.clause}</Badge>
+          <Badge variant="outline" className="rounded-md border-border bg-muted">
             {entry.title.en}
           </Badge>
         </div>
-        <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950">
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
           {entry.title.en}
         </h1>
-        <p className="mt-3 text-xl text-slate-500">{entry.title.fr}</p>
+        <p className="mt-3 text-xl text-muted-foreground">{entry.title.fr}</p>
         <BilingualCopy value={entry.professional} containerClassName="mt-6" />
       </section>
 
       <section className="mt-10 grid gap-5 xl:grid-cols-[1.12fr_0.88fr]">
         <div className="space-y-5">
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Simple explanation
             </p>
             <BilingualCopy value={entry.simple} containerClassName="mt-4" />
           </article>
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               What it means in business
             </p>
             <BilingualCopy value={entry.businessMeaning} containerClassName="mt-4" />
           </article>
           {practiceLens ? (
             <>
-              <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+              <article className="rounded-md border border-border bg-card p-6 shadow-none">
+                <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                   Realistic example
                 </p>
                 <BilingualCopy value={practiceLens.realisticExample} containerClassName="mt-4" />
               </article>
-              <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+              <article className="rounded-md border border-border bg-card p-6 shadow-none">
+                <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                   Quick practice
                 </p>
                 <BilingualCopy value={practiceLens.quickPractice} containerClassName="mt-4" />
               </article>
             </>
           ) : null}
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Example nonconformities
             </p>
             <div className="mt-4 space-y-3">
               {entry.exampleNonconformities.map((item) => (
-                <div key={item.detail.en} className="rounded-[1.5rem] border border-slate-200 bg-slate-50/75 p-4">
-                  <Badge className="rounded-full bg-slate-950 text-white">{item.severity}</Badge>
+                <div key={item.detail.en} className="rounded-md border border-border bg-muted p-4">
+                  <Badge className="rounded-md bg-[#303449] text-white">{item.severity}</Badge>
                   <BilingualCopy
                     value={item.detail}
                     compact
@@ -101,41 +101,41 @@ export default async function ClausePage({ params }: ClausePageProps) {
         </div>
 
         <aside className="space-y-5">
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Evidence auditors may expect
             </p>
-            <ul className="mt-4 space-y-3 text-sm text-slate-700">
+            <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
               {entry.auditorEvidence.map((item) => (
                 <li key={item.en}>
-                  <span className="font-medium text-slate-950">{item.en}</span>
-                  <span className="text-slate-400"> / {item.fr}</span>
+                  <span className="font-medium text-foreground">{item.en}</span>
+                  <span className="text-muted-foreground"> / {item.fr}</span>
                 </li>
               ))}
             </ul>
           </article>
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Common mistakes
             </p>
-            <ul className="mt-4 space-y-3 text-sm text-slate-700">
+            <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
               {entry.commonMistakes.map((item) => (
                 <li key={item.en}>
-                  <span className="font-medium text-slate-950">{item.en}</span>
-                  <span className="text-slate-400"> / {item.fr}</span>
+                  <span className="font-medium text-foreground">{item.en}</span>
+                  <span className="text-muted-foreground"> / {item.fr}</span>
                 </li>
               ))}
             </ul>
           </article>
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               English and French terminology
             </p>
             <div className="mt-4 space-y-3">
               {entry.terminology.map((term) => (
-                <div key={term.term.en} className="rounded-[1.5rem] border border-slate-200 bg-slate-50/75 p-4">
-                  <div className="font-medium text-slate-950">{term.term.en}</div>
-                  <div className="text-sm text-slate-500">{term.term.fr}</div>
+                <div key={term.term.en} className="rounded-md border border-border bg-muted p-4">
+                  <div className="font-medium text-foreground">{term.term.en}</div>
+                  <div className="text-sm text-muted-foreground">{term.term.fr}</div>
                   <BilingualCopy
                     value={term.explanation}
                     compact
@@ -146,8 +146,8 @@ export default async function ClausePage({ params }: ClausePageProps) {
             </div>
           </article>
           {practiceLens ? (
-            <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_28px_80px_-52px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+            <article className="rounded-md border border-border bg-card p-6 shadow-none">
+              <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                 Auditor mindset
               </p>
               <BilingualCopy value={practiceLens.auditorMindset} containerClassName="mt-4" />

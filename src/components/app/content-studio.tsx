@@ -153,12 +153,12 @@ export function ContentStudio() {
 
   return (
     <section className="grid gap-6 xl:grid-cols-[0.76fr_1.24fr]">
-      <aside className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <aside className="space-y-5 rounded-md border border-border bg-card p-5 shadow-none">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
             Content collections
           </p>
-          <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+          <h3 className="mt-2 text-2xl font-semibold text-foreground">
             Basic internal content studio
           </h3>
         </div>
@@ -168,10 +168,10 @@ export function ContentStudio() {
               key={collection}
               type="button"
               className={cn(
-                "rounded-full border px-3 py-2 text-sm transition",
+                "rounded-md border px-3 py-2 text-sm transition",
                 activeCollection === collection
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-muted text-[#c1c3ca] hover:border-border hover:bg-card",
               )}
               onClick={() => {
                 setActiveCollection(collection);
@@ -183,9 +183,9 @@ export function ContentStudio() {
           ))}
         </div>
 
-        <div className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            <Layers3 className="size-3.5 text-slate-700" />
+        <div className="rounded-md border border-border bg-muted p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            <Layers3 className="size-3.5 text-[#c1c3ca]" />
             Items
           </div>
           <div className="mt-4 max-h-[28rem] space-y-2 overflow-y-auto pr-1">
@@ -194,10 +194,10 @@ export function ContentStudio() {
                 key={item.id}
                 type="button"
                 className={cn(
-                  "w-full rounded-[1.25rem] border p-3 text-left transition",
+                  "w-full rounded-md border p-3 text-left transition",
                   item.id === activeRecord?.id
-                    ? "border-slate-950 bg-slate-950 text-white"
-                    : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
+                    ? "border-primary bg-[#303449] text-white"
+                    : "border-border bg-card hover:border-border hover:bg-muted",
                 )}
                 onClick={() => setSelectedId(item.id)}
               >
@@ -209,23 +209,23 @@ export function ContentStudio() {
         </div>
       </aside>
 
-      <div className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="rounded-md border border-border bg-card p-6 shadow-none">
         {activeRecord ? (
           <>
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                   Editing
                 </p>
-                <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+                <h3 className="mt-2 text-2xl font-semibold text-foreground">
                   {activeRecord.label}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
+                <p className="mt-2 text-sm leading-6 text-[#c1c3ca]">
                   This studio is intentionally simple: it supports bilingual field edits and local
                   draft persistence so the app can evolve toward a fuller CMS later.
                 </p>
               </div>
-              <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+              <Badge variant="outline" className="rounded-md border-border bg-muted">
                 {collectionLabels[activeCollection]}
               </Badge>
             </div>
@@ -236,7 +236,7 @@ export function ContentStudio() {
 
                 return (
                   <label key={field.key} className="space-y-2">
-                    <span className="text-sm font-medium text-slate-700">{field.label}</span>
+                    <span className="text-sm font-medium text-[#c1c3ca]">{field.label}</span>
                     {field.multiline ? (
                       <Textarea
                         rows={6}
@@ -255,21 +255,21 @@ export function ContentStudio() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Button type="button" className="rounded-full" onClick={saveDrafts}>
+              <Button type="button" className="rounded-md" onClick={saveDrafts}>
                 <FilePenLine className="size-4" />
                 Save drafts
               </Button>
-              <Button type="button" variant="outline" className="rounded-full" onClick={resetCurrent}>
+              <Button type="button" variant="outline" className="rounded-md" onClick={resetCurrent}>
                 Reset current draft
               </Button>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-muted-foreground">
                 Drafts are stored locally so future CMS work can preserve edits without changing the
                 live seed data yet.
               </p>
             </div>
           </>
         ) : (
-          <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-slate-50/70 p-6 text-sm text-slate-500">
+          <div className="rounded-md border border-dashed border-border bg-muted p-6 text-sm text-muted-foreground">
             No editable item selected.
           </div>
         )}

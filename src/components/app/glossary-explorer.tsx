@@ -29,16 +29,16 @@ export function GlossaryExplorer() {
 
   return (
     <section className="space-y-6">
-      <div className="rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="rounded-md border border-border bg-card p-5 shadow-none">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-2xl bg-slate-950 text-white">
+          <div className="flex size-10 items-center justify-center rounded-md bg-[#303449] text-white">
             <Search className="size-4" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Search the glossary
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Browse plain and professional definitions
             </h3>
           </div>
@@ -50,7 +50,7 @@ export function GlossaryExplorer() {
             onChange={(event) => setQuery(event.target.value)}
           />
           <select
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400"
+            className="h-11 w-full rounded-md border border-border bg-card px-3 text-sm text-[#c1c3ca] outline-none transition focus:border-border"
             value={topicFilter}
             onChange={(event) => setTopicFilter(event.target.value)}
           >
@@ -67,14 +67,14 @@ export function GlossaryExplorer() {
         {filteredTerms.map((term) => (
           <article
             key={term.slug}
-            className="rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-5 shadow-none"
           >
             <div className="flex flex-wrap items-center gap-3">
               <div>
-                <div className="text-2xl font-semibold text-slate-950">{term.term.en}</div>
-                <div className="text-base text-slate-500">{term.term.fr}</div>
+                <div className="text-2xl font-semibold text-foreground">{term.term.en}</div>
+                <div className="text-base text-muted-foreground">{term.term.fr}</div>
               </div>
-              <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+              <Badge variant="outline" className="rounded-md border-border bg-muted">
                 {term.topic.en}
               </Badge>
             </div>
@@ -101,13 +101,13 @@ export function GlossaryExplorer() {
                   containerClassName="border-0 bg-transparent p-0 shadow-none"
                 />
               </Section>
-              <div className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                  <Volume2 className="size-3.5 text-slate-700" />
+              <div className="rounded-md border border-border bg-muted p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  <Volume2 className="size-3.5 text-[#c1c3ca]" />
                   Audio placeholder architecture
                 </div>
-                <div className="mt-3 text-sm text-slate-700">{term.audioStatus.en}</div>
-                <div className="text-sm text-slate-500">{term.audioStatus.fr}</div>
+                <div className="mt-3 text-sm text-[#c1c3ca]">{term.audioStatus.en}</div>
+                <div className="text-sm text-muted-foreground">{term.audioStatus.fr}</div>
               </div>
             </div>
           </article>
@@ -125,8 +125,8 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
-      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+    <div className="rounded-md border border-border bg-muted p-4">
+      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
         {title}
       </div>
       <div className="mt-3">{children}</div>

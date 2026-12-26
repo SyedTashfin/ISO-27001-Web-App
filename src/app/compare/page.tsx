@@ -4,10 +4,10 @@ import { compareFrameworks } from "@/lib/platform-data";
 
 export default function ComparePage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
-        <Badge className="rounded-full bg-slate-950 text-white">Compare</Badge>
-        <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950">
+    <main className="lab-page">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
+        <Badge className="rounded-md bg-[#303449] text-white">Compare</Badge>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
           Compare ISO 27001 with ISO 27002, ISO 19011, SOC 2, GDPR, and HIPAA
         </h1>
         <BilingualCopy
@@ -23,11 +23,11 @@ export default function ComparePage() {
         {compareFrameworks.map((framework) => (
           <article
             key={framework.id}
-            className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-6 shadow-none"
           >
             <div className="flex flex-wrap items-center gap-3">
-              <Badge className="rounded-full bg-slate-950 text-white">{framework.name}</Badge>
-              <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+              <Badge className="rounded-md bg-[#303449] text-white">{framework.name}</Badge>
+              <Badge variant="outline" className="rounded-md border-border bg-muted">
                 {framework.title.en}
               </Badge>
             </div>
@@ -37,8 +37,8 @@ export default function ComparePage() {
               <CompareCell title="Who uses it" value={framework.whoUsesIt} />
               <CompareCell title="Law / standard / attestation" value={framework.legalStatus} />
             </div>
-            <div className="mt-4 rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <div className="mt-4 rounded-md border border-border bg-muted p-4">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Relevance to businesses
               </div>
               <BilingualCopy
@@ -65,10 +65,10 @@ function CompareCell({
   };
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
-      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{title}</div>
-      <div className="mt-3 font-medium text-slate-950">{value.en}</div>
-      <div className="text-sm text-slate-500">{value.fr}</div>
+    <div className="rounded-md border border-border bg-muted p-4">
+      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{title}</div>
+      <div className="mt-3 font-medium text-foreground">{value.en}</div>
+      <div className="text-sm text-muted-foreground">{value.fr}</div>
     </div>
   );
 }
