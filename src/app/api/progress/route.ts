@@ -11,7 +11,7 @@ const payloadSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const payload = payloadSchema.safeParse(await request.json());
+  const payload = payloadSchema.safeParse(await request.json().catch(() => null));
 
   if (!payload.success) {
     return NextResponse.json({ error: "Invalid progress payload." }, { status: 400 });
@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   );
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Unable to save learner state." }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });

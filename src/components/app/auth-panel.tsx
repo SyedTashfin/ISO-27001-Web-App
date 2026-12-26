@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/env";
+import { withBasePath } from "@/lib/base-path";
 
 type AuthPanelProps = {
   initialEmail?: string | null;
@@ -46,7 +47,7 @@ export function AuthPanel({ initialEmail }: AuthPanelProps) {
 
     try {
       const supabase = createSupabaseBrowserClient();
-      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(pathname)}`;
+      const redirectTo = `${window.location.origin}${withBasePath("/auth/callback")}?next=${encodeURIComponent(pathname)}`;
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: {

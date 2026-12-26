@@ -1,15 +1,10 @@
 # ISO 27001 Lab
 
-ISO 27001 Lab is a bilingual learning platform for ISO/IEC 27001 with English, French, and dual-language display modes. It is built for students, junior cybersecurity and GRC candidates, and working professionals in France who need practical ISO 27001 fluency for projects, interviews, customer conversations, implementation work, and audits.
+ISO 27001 Lab helps cybersecurity and governance learners practise turning security requirements into risk-treatment decisions, a Statement of Applicability, and audit evidence. The bilingual English/French interface makes the same practical scenarios accessible to learners working across both languages.
 
-The app combines guided learning, clause exploration, control discovery, risk treatment practice, SoA simulation, audit drills, nonconformity classification, and learner progress tracking in one product surface.
+Use the local guest mode to explore the learning modules, risk lab, control catalogue, audit drills and progress dashboard without an account or external database.
 
-**Production:** [https://linguistic-communication.com/iso-27001-lab](https://linguistic-communication.com/iso-27001-lab)
-
-## Recruiter snapshot
-- Bilingual ISO 27001 product built for real learner workflows, not generic documentation browsing
-- Strong full-stack evidence: Next.js 16, React 19, TypeScript, Tailwind, Supabase, and structured course data
-- Demonstrates product thinking across learning design, compliance workflows, practice labs, and admin/content architecture
+**Status:** educational application; no currently verified public deployment. The previous employer-site route is not confirmed available. This is not a certification course, compliance audit or production ISMS, and it does not replace the official ISO/IEC standards.
 
 ## Top-level information architecture
 
@@ -64,7 +59,7 @@ The app combines guided learning, clause exploration, control discovery, risk tr
 
 ## Stack
 
-- Next.js `16.2.1` with the App Router
+- Next.js `16.5.3` with the App Router
 - React `19.2.4`
 - TypeScript `5.9.3`
 - Tailwind CSS `4.2.2`
@@ -97,6 +92,16 @@ The app combines guided learning, clause exploration, control discovery, risk tr
 - `supabase/seed.sql`
   Relational starter content for modules, clauses, controls, glossary, scenarios, comparisons, quizzes, and nonconformity cases.
 
+## Engineering decisions and trade-offs
+
+| Decision | Why | Limitation |
+| --- | --- | --- |
+| Typed bilingual content in TypeScript | Lessons, scenarios and controls can be validated at build time and used without a network or account. | Updating canonical lessons requires a code release; the content editor is draft-only. |
+| Browser-local learner state, optional Supabase sync | A new learner can practise immediately; authenticated flows can persist state across devices when configured. | Clearing browser storage can lose guest progress; authenticated sync and database policies need independent integration testing. |
+| Next.js App Router with root and base-path builds | One codebase supports standalone hosting and a prefixed deployment; tests exercise both. | The base path is fixed at build time and changing it requires a rebuild. |
+| Content Studio disabled by default | A public guest deployment has no content editing surface. | Enabling it is a local/trusted-environment feature, not a fully authenticated publishing workflow. |
+| Same-origin auth return paths and schema-validated APIs | Untrusted requests cannot select external callback destinations; malformed JSON gets a controlled response. | These are bounded checks, not a comprehensive application security assessment. |
+
 ## Content model
 
 The app uses a bilingual content-first design. Core records are modeled for English and French rather than treating French as a shallow label translation.
@@ -119,25 +124,21 @@ In the current implementation, the canonical runtime content lives in typed Type
 
 ## Local setup
 
+Prerequisites: Node.js 24 and pnpm 11.25.0 (the versions used for verification).
+
 1. Install dependencies:
 
    ```bash
-   pnpm install
+   pnpm install --frozen-lockfile
    ```
 
-2. Copy the environment template:
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-3. Start the development server:
+2. Start the development server (no environment file required):
 
    ```bash
    pnpm dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000).
+3. Open [http://localhost:3000](http://localhost:3000).
 
 The app works in guest mode without Supabase credentials. Language mode, progress, practice attempts, and lab state will still work locally in the browser.
 
@@ -161,7 +162,7 @@ Set `ENABLE_CONTENT_STUDIO=true` only in a trusted local or access-controlled en
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Apply `supabase/migrations/20260329181500_initial_schema.sql`.
+2. Review both SQL migrations in version order for your new, disposable database; the authenticated database path has not been validated by the guest smoke suite.
 3. Apply `supabase/seed.sql`.
 4. Configure email or magic-link auth if you want authenticated progress sync.
 5. Add your local and production callback URLs in Supabase Auth for `/auth/callback`.
@@ -176,34 +177,29 @@ Supabase currently covers:
 
 ## Validation
 
+[![Guest-mode CI](https://github.com/SyedTashfin/ISO-27001-Web-App/actions/workflows/ci.yml/badge.svg)](https://github.com/SyedTashfin/ISO-27001-Web-App/actions/workflows/ci.yml)
+
 Run:
 
 ```bash
 pnpm lint
 pnpm typecheck
 pnpm build
+pnpm test
 ```
 
-## Deployment
+The smoke suite starts the production build on loopback only. It checks learner routes, disabled content studio, guest-mode API responses, malformed requests and auth redirect confinement. It does not validate remote Supabase policies, authenticated sync or an external deployment.
 
-The public LC deployment uses an isolated Vercel project behind the Linguistic Communication Nginx reverse proxy:
+## Deployment configuration
 
-```text
-https://linguistic-communication.com/iso-27001-lab
-  -> Nginx on the LC VPS
-  -> https://iso-27001-lab-lc.vercel.app/iso-27001-lab
-```
-
-The isolated project sets:
+The application can run at a domain root or below a configured subpath. For a subpath build, set:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/iso-27001-lab
-NEXT_PUBLIC_SITE_URL=https://linguistic-communication.com/iso-27001-lab
+NEXT_PUBLIC_SITE_URL=https://your-domain.example/iso-27001-lab
 ```
 
-The original Vercel project does not set `NEXT_PUBLIC_BASE_PATH`, so its root deployment remains compatible. Client-side API requests use `withBasePath()` to remain under the correct deployment path.
-
-When enabling Supabase, configure its public credentials and add the production `/auth/callback` URL to the Supabase allowlist.
+Build with the final base path and use the same configuration at runtime. Client-side API requests and auth callbacks use `withBasePath()`. When enabling Supabase, configure its public credentials and add the exact callback path to the auth allowlist. No hosted database or deployment is required for guest-mode verification.
 
 ## Fully implemented
 
