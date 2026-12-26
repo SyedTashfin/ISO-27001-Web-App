@@ -1,6 +1,9 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { compareFrameworks } from "@/lib/platform-data";
+
+export const metadata = publicPageMetadata("/compare");
 
 export default function ComparePage() {
   return (

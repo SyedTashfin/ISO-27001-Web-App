@@ -1,3 +1,4 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { LocalPractice } from "@/components/app/local-practice";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
@@ -8,6 +9,8 @@ type SoaBuilderPageProps = {
     scenario?: string;
   }>;
 };
+
+export const metadata = publicPageMetadata("/practice/soa-builder");
 
 export default async function SoaBuilderPage({ searchParams }: SoaBuilderPageProps) {
   const { scenario } = await searchParams;

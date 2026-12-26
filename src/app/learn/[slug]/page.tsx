@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { nonIndexableMetadata, publicPageMetadata } from "@/lib/seo";
 import { getModuleBySlug, learningModules } from "@/lib/platform-data";
 import { LessonWorkspace } from "@/components/app/lesson-workspace";
 
@@ -18,15 +19,10 @@ export async function generateMetadata({ params }: ModulePageProps): Promise<Met
   const currentModule = getModuleBySlug(slug);
 
   if (!currentModule) {
-    return {
-      title: "Module not found | ISO 27001 Lab",
-    };
+    return nonIndexableMetadata("Module not found");
   }
 
-  return {
-    title: currentModule.title.en,
-    description: currentModule.summary.en,
-  };
+  return publicPageMetadata(`/learn/${currentModule.slug}`);
 }
 
 export default async function ModulePage({ params }: ModulePageProps) {

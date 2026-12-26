@@ -7,13 +7,16 @@ import { SiteHeader } from "@/components/app/site-header";
 import { SiteFooter } from "@/components/app/site-footer";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
+import { siteOrigin } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteOrigin),
   title: {
     default: "ISO 27001 Lab",
     template: "%s | ISO 27001 Lab",
   },
+  // New routes are not indexed unless they explicitly opt in as public learning content.
+  robots: { index: false, follow: true },
   description:
     "A bilingual interactive learning platform for practical ISO/IEC 27001 understanding in English and French.",
 };

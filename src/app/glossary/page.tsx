@@ -1,7 +1,10 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { GlossaryExplorer } from "@/components/app/glossary-explorer";
 import { WorkplacePhrasingPanel } from "@/components/app/workplace-phrasing-panel";
+
+export const metadata = publicPageMetadata("/glossary");
 
 export default function GlossaryPage() {
   return (

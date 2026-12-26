@@ -1,8 +1,11 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { LocalPractice } from "@/components/app/local-practice";
 import { evidenceCategoryGuides } from "@/lib/practical-learning-data";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { AuditEvidencePractice } from "@/components/app/audit-evidence-practice";
+
+export const metadata = publicPageMetadata("/practice/audit-evidence");
 
 export default function AuditEvidencePracticePage() {
   return (

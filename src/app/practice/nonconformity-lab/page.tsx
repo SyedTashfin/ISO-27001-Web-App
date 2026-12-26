@@ -1,7 +1,10 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { LocalPractice } from "@/components/app/local-practice";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { NonconformityLab } from "@/components/app/nonconformity-lab";
+
+export const metadata = publicPageMetadata("/practice/nonconformity-lab");
 
 export default function PracticeNonconformityLabPage() {
   return (

@@ -125,7 +125,8 @@
 .lab-sidebar-note small { color:var(--muted-foreground); font-size:11px; }
 .lab-main { min-width:0; min-height:calc(100vh - 52px); display:flex; flex-direction:column; }
 .lab-main > main { flex:1; }
-.lab-footer { display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--lab-line); padding:14px 25px; margin-top:auto; font-size:12px; color:var(--muted-foreground); }
+.lab-footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; border-top:1px solid var(--lab-line); padding:14px 25px; margin-top:auto; font-size:12px; color:var(--muted-foreground); }
+.lab-footer-links { display:flex; flex-wrap:wrap; gap:8px 16px; }
 .lab-footer a { color:var(--lab-subtle); white-space:nowrap; }
 .lab-page { max-width:1420px; width:100%; margin:0 auto; padding:22px 26px 34px; min-width:0; }
 .lab-breadcrumb { display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--muted-foreground); font-size:12px; margin:0 0 26px; }

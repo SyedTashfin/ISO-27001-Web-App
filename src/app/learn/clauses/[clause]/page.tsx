@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { nonIndexableMetadata, publicPageMetadata } from "@/lib/seo";
 import { clauseExplorerEntries } from "@/lib/platform-data";
 import { getClausePracticeLens } from "@/lib/practical-learning-data";
 import { Badge } from "@/components/ui/badge";
@@ -21,9 +22,7 @@ export async function generateMetadata({ params }: ClausePageProps): Promise<Met
   const { clause } = await params;
   const entry = clauseExplorerEntries.find((item) => item.clause === clause);
 
-  return {
-    title: entry ? `Clause ${entry.clause} ${entry.title.en}` : "Clause not found",
-  };
+  return entry ? publicPageMetadata(`/learn/clauses/${entry.clause}`) : nonIndexableMetadata("Clause not found");
 }
 
 export default async function ClausePage({ params }: ClausePageProps) {

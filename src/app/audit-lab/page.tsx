@@ -1,3 +1,4 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { LocalPractice } from "@/components/app/local-practice";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -7,6 +8,8 @@ import { AuditSimulator } from "@/components/app/audit-simulator";
 
 const secondaryLinkClass =
   "inline-flex h-10 items-center justify-center rounded-md border border-border bg-card px-5 text-sm font-medium text-[#c1c3ca] transition hover:bg-card";
+
+export const metadata = publicPageMetadata("/audit-lab");
 
 export default function AuditLabPage() {
   return (

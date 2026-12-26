@@ -44,6 +44,64 @@ try {
     assert.match(response.headers.get("content-type") ?? "", /^image\/svg\+xml/);
     assert.equal(await response.text(), expectedMark, `${asset} brand identity differs`);
   }
+  // Verify the served search catalogue against an independent route allowlist.
+  // Use the canonical origin (never the incoming Host header) and actual build prefix.
+  const canonicalOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://iso.syedtashfin.com").origin;
+  const canonical = (path) => canonicalOrigin + basePath + (path === "/" && basePath ? "" : path);
+  const learningPaths = [
+    "/", "/learn", "/learn/clauses", "/implementation-journey", "/case-studies", "/control-library", "/compare", "/glossary",
+    "/practice", "/risk-lab", "/audit-lab", "/practice/soa-builder", "/practice/nonconformity-lab", "/practice/audit-evidence",
+    ...["what-is-iso-27001", "why-businesses-pursue-iso-27001", "isms-and-cia-triad", "clauses-4-to-10", "annex-a-and-93-controls", "risk-assessment-and-treatment", "statement-of-applicability", "iso-27002-vs-iso-27001", "audit-basics-and-iso-19011", "nonconformities-and-corrective-actions", "implementation-flow", "final-capstone-simulation"].map((slug) => `/learn/${slug}`),
+    ...[4, 5, 6, 7, 8, 9, 10].map((clause) => `/learn/clauses/${clause}`),
+  ];
+  const sitemapResponse = await get("/sitemap.xml");
+  assert.equal(sitemapResponse.status, 200);
+  assert.match(sitemapResponse.headers.get("content-type") ?? "", /xml/);
+  const sitemap = await sitemapResponse.text();
+  const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
+  assert.deepEqual(urls.sort(), learningPaths.map(canonical).sort());
+  const robotsResponse = await get("/robots.txt");
+  assert.equal(robotsResponse.status, 200);
+  const robots = await robotsResponse.text();
+  assert.match(robots, /^User-Agent: \*$/mi);
+  assert.ok(robots.includes(`Sitemap: ${canonical("/sitemap.xml")}`));
+  for (const route of ["/api/", "/auth/"]) assert.ok(robots.includes(`Disallow: ${basePath}${route}`));
+  assert.doesNotMatch(robots, /Disallow:.*(?:\/dashboard|\/mock-exam|\/admin|\/content-studio)/, "HTML noindex must be visible to crawlers");
+  const titles = new Set(), descriptions = new Set();
+  const tags = (source, pattern) => Array.from(source.matchAll(pattern), (match) => match[1]);
+  // Next serializes an origin-only canonical without its implicit root slash.
+  const urlTags = (source, pattern) => tags(source, pattern).map((value) => new URL(value).href);
+  for (const route of learningPaths) {
+    const response = await get(route);
+    assert.equal(response.status, 200, route);
+    const source = await response.text();
+    const head = source.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+    assert.ok(head, `missing HTML head ${route}`);
+    assert.deepEqual(urlTags(head, /<link rel="canonical" href="([^"]+)"[^>]*>/g), [new URL(canonical(route)).href], route);
+    assert.deepEqual(tags(head, /<meta name="robots" content="([^"]+)"[^>]*>/g), ["index, follow"], route);
+    assert.deepEqual(urlTags(head, /<meta property="og:url" content="([^"]+)"[^>]*>/g), [new URL(canonical(route)).href], route);
+    const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = head.match(/<meta name="description" content="([^"]+)"[^>]*>/)?.[1];
+    assert.ok(title && description && description.length >= 40, `missing useful metadata ${route}`);
+    assert.ok(!titles.has(title) && !descriptions.has(description), `duplicate search snippet ${route}`);
+    titles.add(title); descriptions.add(description);
+    assert.doesNotMatch(head, /hreflang=/i, "locale selection has no separate URLs");
+    assert.match(source, /<html lang="en"/, "English is the default crawlable content");
+  }
+  for (const route of ["/risk-lab?scenario=example", "/practice/soa-builder?scenario=example", "/control-library?control=5.1", "/learn?utm_source=example"]) {
+    const response = await get(route);
+    assert.equal(response.status, 200, route);
+    assert.deepEqual(urlTags(await response.text(), /<link rel="canonical" href="([^"]+)"[^>]*>/g), [new URL(canonical(route.split("?")[0])).href], route);
+  }
+  for (const route of ["/dashboard", "/mock-exam", "/admin", "/content-studio", "/learn/not-a-real-module", "/learn/clauses/99"]) {
+    const response = await get(route);
+    assert.equal(response.status, ["/dashboard", "/mock-exam"].includes(route) ? 200 : 404, route);
+    const source = await response.text();
+    assert.match(source, /<meta name="robots" content="noindex(?:, follow)?"/, route);
+    assert.doesNotMatch(source, /<link rel="canonical"/, route);
+  }
+  assert.match(html, /href="https:\/\/syedtashfin\.com\/"/, "public author portfolio link");
+  console.log(`Search smoke: ${urls.length} public routes with distinct metadata, canonical host, robots and sitemap; six non-indexable routes and four query variants passed.`);
   for (const route of ["/admin", "/content-studio"]) {
     assert.equal((await get(route)).status, 404, route);
   }
