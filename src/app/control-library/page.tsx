@@ -1,3 +1,4 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { ControlExplorer } from "@/components/app/control-explorer";
@@ -9,6 +10,8 @@ type ControlLibraryPageProps = {
     control?: string;
   }>;
 };
+
+export const metadata = publicPageMetadata("/control-library");
 
 export default async function ControlLibraryPage({ searchParams }: ControlLibraryPageProps) {
   const { control } = await searchParams;

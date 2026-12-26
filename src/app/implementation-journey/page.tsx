@@ -1,7 +1,10 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { LocalPractice } from "@/components/app/local-practice";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { ImplementationJourney } from "@/components/app/implementation-journey";
+
+export const metadata = publicPageMetadata("/implementation-journey");
 
 export default function ImplementationJourneyPage() {
   return (

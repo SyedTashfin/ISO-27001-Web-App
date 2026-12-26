@@ -1,6 +1,9 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { ClauseExplorer } from "@/components/app/clause-explorer";
+
+export const metadata = publicPageMetadata("/learn/clauses");
 
 export default function ClauseExplorerPage() {
   return (

@@ -1,9 +1,12 @@
+import { nonIndexableMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
 import { ContentStudio } from "@/components/app/content-studio";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = nonIndexableMetadata("Content studio");
 
 export default function AdminPage() {
   if (process.env.ENABLE_CONTENT_STUDIO !== "true") {

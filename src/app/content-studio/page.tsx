@@ -1,1 +1,1 @@
-export { default } from "../admin/page";
+export { default, metadata } from "../admin/page";
