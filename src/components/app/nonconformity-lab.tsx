@@ -170,27 +170,27 @@ export function NonconformityLab() {
 
   return (
     <section className="space-y-6">
-      <div className="rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="rounded-md border border-border bg-card p-5 shadow-none">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Nonconformity library
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Twenty realistic ISO 27001 findings with evidence, auditor logic, and stronger
               corrective responses
             </h3>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-[#c1c3ca]">
               For each case, judge the likely classification and the strength of the evidence. Then
               review what made the issue systemic or isolated, what an auditor would ask next, and
               how a good response differs from a weak one.
             </p>
           </div>
-          <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50/80 px-4 py-3">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <div className="rounded-md border border-border bg-muted px-4 py-3">
+            <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Score
             </div>
-            <div className="mt-1 text-3xl font-semibold text-slate-950">
+            <div className="mt-1 text-3xl font-semibold text-foreground">
               {submitted ? `${score}/${nonconformityCaseStudies.length * 2}` : "In progress"}
             </div>
           </div>
@@ -198,8 +198,8 @@ export function NonconformityLab() {
 
         <div className="mt-5 grid gap-3 lg:grid-cols-[1fr_auto_auto]">
           <label className="space-y-2">
-            <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              <Search className="size-3.5 text-slate-700" />
+            <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <Search className="size-3.5 text-[#c1c3ca]" />
               Search the library
             </span>
             <Input
@@ -209,12 +209,12 @@ export function NonconformityLab() {
             />
           </label>
           <label className="space-y-2">
-            <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              <Filter className="size-3.5 text-slate-700" />
+            <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <Filter className="size-3.5 text-[#c1c3ca]" />
               Severity
             </span>
             <select
-              className="h-11 min-w-44 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400"
+              className="h-11 min-w-44 rounded-md border border-border bg-card px-3 text-sm text-[#c1c3ca] outline-none transition focus:border-border"
               value={severityFilter}
               onChange={(event) =>
                 setSeverityFilter(event.target.value as "all" | FindingSeverity)
@@ -229,11 +229,11 @@ export function NonconformityLab() {
             </select>
           </label>
           <label className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Clause
             </span>
             <select
-              className="h-11 min-w-36 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400"
+              className="h-11 min-w-36 rounded-md border border-border bg-card px-3 text-sm text-[#c1c3ca] outline-none transition focus:border-border"
               value={clauseFilter}
               onChange={(event) => setClauseFilter(event.target.value)}
             >
@@ -261,15 +261,15 @@ export function NonconformityLab() {
           return (
             <article
               key={item.id}
-              className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm"
+              className="rounded-md border border-border bg-card p-6 shadow-none"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <Badge className="rounded-full bg-slate-950 text-white">Case {index + 1}</Badge>
+                <Badge className="rounded-md bg-[#303449] text-white">Case {index + 1}</Badge>
                 {item.relatedClauses.map((clause) => (
                   <Badge
                     key={clause}
                     variant="outline"
-                    className="rounded-full border-slate-200 bg-slate-50"
+                    className="rounded-md border-border bg-muted"
                   >
                     Clause {clause}
                   </Badge>
@@ -277,13 +277,13 @@ export function NonconformityLab() {
               </div>
 
               <div className="mt-4">
-                <div className="text-2xl font-semibold text-slate-950">{item.title.en}</div>
-                <div className="text-sm text-slate-500">{item.title.fr}</div>
+                <div className="text-2xl font-semibold text-foreground">{item.title.en}</div>
+                <div className="text-sm text-muted-foreground">{item.title.fr}</div>
               </div>
 
               <div className="mt-5 grid gap-4 xl:grid-cols-[0.88fr_1.12fr]">
-                <article className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-muted p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Business context
                   </div>
                   <BilingualCopy
@@ -292,8 +292,8 @@ export function NonconformityLab() {
                     containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
                   />
                 </article>
-                <article className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-muted p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Scenario
                   </div>
                   <BilingualCopy
@@ -361,57 +361,57 @@ export function NonconformityLab() {
                 </div>
               ) : null}
 
-              <details className="mt-5 rounded-[1.75rem] border border-slate-200/80 bg-slate-50/70 p-4">
+              <details className="mt-5 rounded-md border border-border bg-muted p-4">
                 <summary className="cursor-pointer list-none">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-slate-950">
-                    <ShieldAlert className="size-4 text-slate-700" />
+                  <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <ShieldAlert className="size-4 text-[#c1c3ca]" />
                     Open the full auditor view
                   </div>
-                  <div className="mt-2 text-sm text-slate-500">
+                  <div className="mt-2 text-sm text-muted-foreground">
                     Evidence available, what the auditor notices, follow-up questions, corrective
                     action, and response quality.
                   </div>
                 </summary>
 
                 <div className="mt-5 space-y-5">
-                  <div className="rounded-[1.5rem] border border-slate-200 bg-white p-4">
-                    <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                  <div className="rounded-md border border-border bg-card p-4">
+                    <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                       Evidence available
                     </div>
                     <div className="mt-4 space-y-3">
                       {item.evidenceAvailable.map((evidenceItem) => (
                         <div
                           key={evidenceItem.label.en}
-                          className="rounded-2xl border border-slate-200 bg-slate-50/75 p-4"
+                          className="rounded-md border border-border bg-muted p-4"
                         >
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge
                               variant="outline"
-                              className="rounded-full border-slate-200 bg-white"
+                              className="rounded-md border-border bg-card"
                             >
                               {evidenceItem.category}
                             </Badge>
                             {submitted ? (
                               <Badge
                                 className={cn(
-                                  "rounded-full",
+                                  "rounded-md",
                                   evidenceItem.strength === "sufficient"
-                                    ? "bg-emerald-100 text-emerald-900"
+                                    ? "bg-[#203329] text-[#a4d5ba]"
                                     : evidenceItem.strength === "partial"
-                                      ? "bg-sky-100 text-sky-900"
+                                      ? "bg-[#252c44] text-[#bfc9fa]"
                                       : evidenceItem.strength === "weak"
-                                        ? "bg-amber-100 text-amber-900"
-                                        : "bg-rose-100 text-rose-900",
+                                        ? "bg-[#322b20] text-[#e4d3ae]"
+                                        : "bg-[#362628] text-[#efb3ad]",
                                 )}
                               >
                                 {evidenceStrengthLabels[evidenceItem.strength].en}
                               </Badge>
                             ) : null}
                           </div>
-                          <div className="mt-3 font-medium text-slate-950">
+                          <div className="mt-3 font-medium text-foreground">
                             {evidenceItem.label.en}
                           </div>
-                          <div className="text-sm text-slate-500">{evidenceItem.label.fr}</div>
+                          <div className="text-sm text-muted-foreground">{evidenceItem.label.fr}</div>
                           <BilingualCopy
                             value={evidenceItem.note}
                             compact
@@ -423,8 +423,8 @@ export function NonconformityLab() {
                   </div>
 
                   <div className="grid gap-4 lg:grid-cols-2">
-                    <article className="rounded-[1.5rem] border border-slate-200 bg-white p-4">
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    <article className="rounded-md border border-border bg-card p-4">
+                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                         What the auditor notices
                       </div>
                       <BilingualCopy
@@ -433,8 +433,8 @@ export function NonconformityLab() {
                         containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
                       />
                     </article>
-                    <article className="rounded-[1.5rem] border border-slate-200 bg-white p-4">
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    <article className="rounded-md border border-border bg-card p-4">
+                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                         What makes it systemic or isolated
                       </div>
                       <BilingualCopy
@@ -446,28 +446,28 @@ export function NonconformityLab() {
                   </div>
 
                   <div className="grid gap-4 lg:grid-cols-[0.92fr_1.08fr]">
-                    <article className="rounded-[1.5rem] border border-slate-200 bg-white p-4">
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    <article className="rounded-md border border-border bg-card p-4">
+                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                         Follow-up questions
                       </div>
-                      <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                      <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                         {item.followUpQuestions.map((question) => (
                           <li key={question.en}>
-                            <span className="font-medium text-slate-950">{question.en}</span>
-                            <span className="text-slate-400"> / {question.fr}</span>
+                            <span className="font-medium text-foreground">{question.en}</span>
+                            <span className="text-muted-foreground"> / {question.fr}</span>
                           </li>
                         ))}
                       </ul>
                     </article>
-                    <article className="rounded-[1.5rem] border border-slate-200 bg-white p-4">
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    <article className="rounded-md border border-border bg-card p-4">
+                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                         Recommended corrective action
                       </div>
-                      <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                      <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                         {item.recommendedCorrectiveAction.map((step) => (
                           <li key={step.en}>
-                            <span className="font-medium text-slate-950">{step.en}</span>
-                            <span className="text-slate-400"> / {step.fr}</span>
+                            <span className="font-medium text-foreground">{step.en}</span>
+                            <span className="text-muted-foreground"> / {step.fr}</span>
                           </li>
                         ))}
                       </ul>
@@ -475,8 +475,8 @@ export function NonconformityLab() {
                   </div>
 
                   <div className="grid gap-4 lg:grid-cols-2">
-                    <article className="rounded-[1.5rem] border border-emerald-200 bg-emerald-50/80 p-4">
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
+                    <article className="rounded-md border border-[#547c65] bg-[#203329] p-4">
+                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a4d5ba]">
                         Good response
                       </div>
                       <BilingualCopy
@@ -485,8 +485,8 @@ export function NonconformityLab() {
                         containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
                       />
                     </article>
-                    <article className="rounded-[1.5rem] border border-amber-200 bg-amber-50/80 p-4">
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-800">
+                    <article className="rounded-md border border-[#8a7546] bg-[#322b20] p-4">
+                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e4d3ae]">
                         Weak response
                       </div>
                       <BilingualCopy
@@ -511,11 +511,11 @@ export function NonconformityLab() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" className="rounded-full" disabled={isPending} onClick={handleSubmit}>
+        <Button type="button" className="rounded-md" disabled={isPending} onClick={handleSubmit}>
           Submit finding judgments
         </Button>
         {submitted ? (
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-[#c1c3ca]">
             Strong ISO 27001 judgment comes from the combination of evidence quality and systemic
             impact, not from labels alone.
           </p>
@@ -534,7 +534,7 @@ function QuestionSection({
 }) {
   return (
     <div className="mt-5">
-      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
         {title}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">{children}</div>
@@ -555,10 +555,10 @@ function ChoiceButton({
     <button
       type="button"
       className={cn(
-        "rounded-full border px-4 py-2 text-sm transition",
+        "rounded-md border px-4 py-2 text-sm transition",
         isSelected
-          ? "border-slate-950 bg-slate-950 text-white"
-          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+          ? "border-primary bg-[#303449] text-white"
+          : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
       )}
       onClick={onClick}
     >
@@ -579,11 +579,11 @@ function ResultCard({
   return (
     <div
       className={cn(
-        "rounded-[1.5rem] border p-4",
-        success ? "border-emerald-200 bg-emerald-50/80" : "border-amber-200 bg-amber-50/80",
+        "rounded-md border p-4",
+        success ? "border-[#547c65] bg-[#203329]" : "border-[#8a7546] bg-[#322b20]",
       )}
     >
-      <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
+      <div className="flex items-center gap-2 text-sm font-medium text-foreground">
         <CheckCircle2 className="size-4" />
         {title}
       </div>

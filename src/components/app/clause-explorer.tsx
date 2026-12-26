@@ -22,12 +22,12 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
 
   return (
     <section className="grid gap-6 xl:grid-cols-[0.78fr_1.22fr]">
-      <div className="space-y-4 rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="space-y-4 rounded-md border border-border bg-card p-5 shadow-none">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
             Clause explorer
           </p>
-          <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+          <h3 className="mt-2 text-2xl font-semibold text-foreground">
             Clauses 4 to 10, one by one
           </h3>
         </div>
@@ -38,20 +38,20 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
               type="button"
               onClick={() => setSelectedClause(entry.clause)}
               className={cn(
-                "w-full rounded-[1.5rem] border p-4 text-left transition",
+                "w-full rounded-md border p-4 text-left transition",
                 entry.clause === activeClause.clause
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-slate-50/85 hover:border-slate-300 hover:bg-white",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-muted hover:border-border hover:bg-card",
               )}
             >
               <div className="flex items-center justify-between gap-3">
                 <Badge
                   variant="outline"
                   className={cn(
-                    "rounded-full",
+                    "rounded-md",
                     entry.clause === activeClause.clause
-                      ? "border-white/30 bg-white/10 text-white"
-                      : "border-slate-200 bg-white text-slate-700",
+                      ? "border-border bg-card text-white"
+                      : "border-border bg-card text-[#c1c3ca]",
                   )}
                 >
                   Clause {entry.clause}
@@ -65,22 +65,22 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
         </div>
       </div>
 
-      <div className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="space-y-5 rounded-md border border-border bg-card p-6 shadow-none">
         <div className="flex flex-wrap items-center gap-3">
-          <Badge className="rounded-full bg-slate-950 text-white">Clause {activeClause.clause}</Badge>
-          <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+          <Badge className="rounded-md bg-[#303449] text-white">Clause {activeClause.clause}</Badge>
+          <Badge variant="outline" className="rounded-md border-border bg-muted">
             {activeClause.title.en}
           </Badge>
         </div>
 
         <div>
-          <h3 className="text-3xl font-semibold text-slate-950">{activeClause.title.en}</h3>
-          <p className="mt-2 text-lg text-slate-500">{activeClause.title.fr}</p>
+          <h3 className="text-3xl font-semibold text-foreground">{activeClause.title.en}</h3>
+          <p className="mt-2 text-lg text-muted-foreground">{activeClause.title.fr}</p>
         </div>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+          <article className="rounded-md border border-border bg-muted p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Simple explanation
             </p>
             <BilingualCopy
@@ -88,8 +88,8 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
               containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
             />
           </article>
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+          <article className="rounded-md border border-border bg-muted p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Professional explanation
             </p>
             <BilingualCopy
@@ -99,9 +99,9 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
           </article>
         </div>
 
-        <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            <BadgeCheck className="size-3.5 text-sky-700" />
+        <article className="rounded-md border border-border bg-card p-5">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            <BadgeCheck className="size-3.5 text-[#bfc9fa]" />
             What it means in business
           </div>
           <BilingualCopy
@@ -112,8 +112,8 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
 
         {practiceLens ? (
           <div className="grid gap-4 lg:grid-cols-2">
-            <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-5">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <article className="rounded-md border border-border bg-card p-5">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Realistic example
               </div>
               <BilingualCopy
@@ -121,8 +121,8 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
                 containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
               />
             </article>
-            <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-5">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <article className="rounded-md border border-border bg-card p-5">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Quick practice
               </div>
               <BilingualCopy
@@ -134,45 +134,45 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
         ) : null}
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              <FileSearch className="size-3.5 text-slate-700" />
+          <article className="rounded-md border border-border bg-muted p-4">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <FileSearch className="size-3.5 text-[#c1c3ca]" />
               Evidence auditors may expect
             </div>
-            <ul className="mt-4 space-y-3 text-sm text-slate-700">
+            <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
               {activeClause.auditorEvidence.map((item) => (
                 <li key={item.en}>
-                  <span className="font-medium text-slate-950">{item.en}</span>
-                  <span className="text-slate-400"> / {item.fr}</span>
+                  <span className="font-medium text-foreground">{item.en}</span>
+                  <span className="text-muted-foreground"> / {item.fr}</span>
                 </li>
               ))}
             </ul>
           </article>
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              <BadgeCheck className="size-3.5 text-amber-700" />
+          <article className="rounded-md border border-border bg-muted p-4">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <BadgeCheck className="size-3.5 text-[#e4d3ae]" />
               Common mistakes
             </div>
-            <ul className="mt-4 space-y-3 text-sm text-slate-700">
+            <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
               {activeClause.commonMistakes.map((item) => (
                 <li key={item.en}>
-                  <span className="font-medium text-slate-950">{item.en}</span>
-                  <span className="text-slate-400"> / {item.fr}</span>
+                  <span className="font-medium text-foreground">{item.en}</span>
+                  <span className="text-muted-foreground"> / {item.fr}</span>
                 </li>
               ))}
             </ul>
           </article>
         </div>
 
-        <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-5">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <article className="rounded-md border border-border bg-card p-5">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Example nonconformities
           </div>
           <div className="mt-4 space-y-3">
             {activeClause.exampleNonconformities.map((item) => (
-              <div key={item.detail.en} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+              <div key={item.detail.en} className="rounded-md border border-border bg-muted p-4">
                 <div className="flex items-center gap-2">
-                  <Badge className="rounded-full bg-slate-950 text-white">{item.severity}</Badge>
+                  <Badge className="rounded-md bg-[#303449] text-white">{item.severity}</Badge>
                 </div>
                 <BilingualCopy
                   value={item.detail}
@@ -185,9 +185,9 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
         </article>
 
         <div className="grid gap-4 lg:grid-cols-[0.92fr_1.08fr]">
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              <Link2 className="size-3.5 text-sky-700" />
+          <article className="rounded-md border border-border bg-muted p-4">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <Link2 className="size-3.5 text-[#bfc9fa]" />
               Linked controls
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -195,22 +195,22 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
                 <Link
                   key={control}
                   href={`/control-library?control=${control}`}
-                  className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+                  className="rounded-md border border-border bg-card px-3 py-2 text-sm text-[#c1c3ca] transition hover:border-border hover:bg-muted"
                 >
                   {control}
                 </Link>
               ))}
             </div>
           </article>
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+          <article className="rounded-md border border-border bg-muted p-4">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Terminology panel
             </div>
             <div className="mt-4 space-y-3">
               {activeClause.terminology.map((entry) => (
-                <div key={entry.term.en} className="rounded-2xl border border-slate-200 bg-white p-3">
-                  <div className="font-medium text-slate-950">{entry.term.en}</div>
-                  <div className="text-sm text-slate-500">{entry.term.fr}</div>
+                <div key={entry.term.en} className="rounded-md border border-border bg-card p-3">
+                  <div className="font-medium text-foreground">{entry.term.en}</div>
+                  <div className="text-sm text-muted-foreground">{entry.term.fr}</div>
                   <BilingualCopy
                     value={entry.explanation}
                     compact
@@ -223,8 +223,8 @@ export function ClauseExplorer({ initialClause = "4" }: { initialClause?: string
         </div>
 
         {practiceLens ? (
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+          <article className="rounded-md border border-border bg-muted p-4">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Auditor mindset
             </div>
             <BilingualCopy

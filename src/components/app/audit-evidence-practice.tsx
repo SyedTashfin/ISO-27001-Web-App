@@ -113,26 +113,26 @@ export function AuditEvidencePractice() {
 
   return (
     <section className="space-y-6">
-      <div className="rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="rounded-md border border-border bg-card p-5 shadow-none">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Auditor thinking
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Ask for the next evidence, judge quality, and test whether the issue is systemic
             </h3>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-[#c1c3ca]">
               ISO 27001 audits are not checklist theatre. The skill is knowing what to request
               next, how strong the evidence really is, and when a sampled weakness points to a
               broader system problem.
             </p>
           </div>
-          <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50/80 px-4 py-3">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <div className="rounded-md border border-border bg-muted px-4 py-3">
+            <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Score
             </div>
-            <div className="mt-1 text-3xl font-semibold text-slate-950">
+            <div className="mt-1 text-3xl font-semibold text-foreground">
               {submitted ? `${score}/${evidenceReasoningDrills.length * 4}` : "In progress"}
             </div>
           </div>
@@ -158,55 +158,55 @@ export function AuditEvidencePractice() {
           return (
             <article
               key={drill.id}
-              className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm"
+              className="rounded-md border border-border bg-card p-6 shadow-none"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <Badge className="rounded-full bg-slate-950 text-white">Drill {index + 1}</Badge>
+                <Badge className="rounded-md bg-[#303449] text-white">Drill {index + 1}</Badge>
                 {drill.relatedClauses.map((clause) => (
                   <Badge
                     key={clause}
                     variant="outline"
-                    className="rounded-full border-slate-200 bg-slate-50"
+                    className="rounded-md border-border bg-muted"
                   >
                     Clause {clause}
                   </Badge>
                 ))}
               </div>
               <div className="mt-4">
-                <div className="text-2xl font-semibold text-slate-950">{drill.title.en}</div>
-                <div className="text-sm text-slate-500">{drill.title.fr}</div>
+                <div className="text-2xl font-semibold text-foreground">{drill.title.en}</div>
+                <div className="text-sm text-muted-foreground">{drill.title.fr}</div>
               </div>
               <BilingualCopy value={drill.context} containerClassName="mt-5" />
 
-              <div className="mt-5 rounded-[1.5rem] border border-slate-200 bg-slate-50/75 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                  <SearchCheck className="size-3.5 text-slate-700" />
+              <div className="mt-5 rounded-md border border-border bg-muted p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  <SearchCheck className="size-3.5 text-[#c1c3ca]" />
                   Available evidence
                 </div>
                 <div className="mt-4 space-y-3">
                   {drill.availableEvidence.map((item) => (
-                    <div key={item.label.en} className="rounded-2xl border border-slate-200 bg-white p-4">
+                    <div key={item.label.en} className="rounded-md border border-border bg-card p-4">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+                        <Badge variant="outline" className="rounded-md border-border bg-muted">
                           {item.category}
                         </Badge>
                         <Badge
                           className={cn(
-                            "rounded-full",
+                            "rounded-md",
                             item.strength === "sufficient"
-                              ? "bg-emerald-100 text-emerald-900"
+                              ? "bg-[#203329] text-[#a4d5ba]"
                               : item.strength === "partial"
-                                ? "bg-sky-100 text-sky-900"
+                                ? "bg-[#252c44] text-[#bfc9fa]"
                                 : item.strength === "weak"
-                                  ? "bg-amber-100 text-amber-900"
-                                  : "bg-rose-100 text-rose-900",
+                                  ? "bg-[#322b20] text-[#e4d3ae]"
+                                  : "bg-[#362628] text-[#efb3ad]",
                           )}
                         >
                           {evidenceStrengthLabels[item.strength].en}
                         </Badge>
                       </div>
-                      <div className="mt-3 font-medium text-slate-950">{item.label.en}</div>
-                      <div className="text-sm text-slate-500">{item.label.fr}</div>
+                      <div className="mt-3 font-medium text-foreground">{item.label.en}</div>
+                      <div className="text-sm text-muted-foreground">{item.label.fr}</div>
                       <BilingualCopy
                         value={item.note}
                         compact
@@ -301,16 +301,16 @@ export function AuditEvidencePractice() {
                 <div className="mt-5 space-y-4">
                   <div
                     className={cn(
-                      "rounded-[1.5rem] border p-4",
+                      "rounded-md border p-4",
                       nextEvidenceCorrect &&
                         sufficiencyCorrect &&
                         systemicCorrect &&
                         followUpCorrect
-                        ? "border-emerald-200 bg-emerald-50/80"
-                        : "border-amber-200 bg-amber-50/80",
+                        ? "border-[#547c65] bg-[#203329]"
+                        : "border-[#8a7546] bg-[#322b20]",
                     )}
                   >
-                    <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
+                    <div className="flex items-center gap-2 text-sm font-medium text-foreground">
                       <CheckCircle2 className="size-4" />
                       {nextEvidenceCorrect &&
                       sufficiencyCorrect &&
@@ -325,7 +325,7 @@ export function AuditEvidencePractice() {
                       containerClassName="mt-3 border-0 bg-transparent p-0 shadow-none"
                     />
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <Badge className="rounded-full bg-slate-950 text-white">
+                      <Badge className="rounded-md bg-[#303449] text-white">
                         Likely severity: {drill.likelySeverity}
                       </Badge>
                     </div>
@@ -343,11 +343,11 @@ export function AuditEvidencePractice() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" className="rounded-full" disabled={isPending} onClick={handleSubmit}>
+        <Button type="button" className="rounded-md" disabled={isPending} onClick={handleSubmit}>
           Submit auditor reasoning
         </Button>
         {submitted ? (
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-[#c1c3ca]">
             Evidence quality, not document count alone, drives audit confidence.
           </p>
         ) : null}
@@ -365,7 +365,7 @@ function QuestionBlock({
 }) {
   return (
     <div className="mt-5">
-      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
         {title}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">{children}</div>
@@ -386,10 +386,10 @@ function ChoiceButton({
     <button
       type="button"
       className={cn(
-        "rounded-full border px-4 py-2 text-sm transition",
+        "rounded-md border px-4 py-2 text-sm transition",
         isSelected
-          ? "border-slate-950 bg-slate-950 text-white"
-          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+          ? "border-primary bg-[#303449] text-white"
+          : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
       )}
       onClick={onClick}
     >

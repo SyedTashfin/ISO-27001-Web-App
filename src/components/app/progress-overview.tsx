@@ -58,38 +58,38 @@ export function ProgressOverview({ totalModules }: { totalModules: number }) {
   }, [progress, totalModules]);
 
   return (
-    <Card className="border-white/65 bg-white/80 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.45)] backdrop-blur-sm">
+    <Card className="border-border bg-card shadow-none">
       <CardContent className="space-y-5 p-5">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Learning Pulse
             </p>
-            <h3 className="mt-2 text-lg font-semibold text-slate-950">
+            <h3 className="mt-2 text-lg font-semibold text-foreground">
               Progress across the lab
             </h3>
           </div>
-          <Gauge className="size-5 text-sky-700" />
+          <Gauge className="size-5 text-[#bfc9fa]" />
         </div>
-        <Progress value={stats.overallPercent} className="h-2.5 bg-slate-200" />
+        <Progress value={stats.overallPercent} className="h-2.5 bg-[#34363f]" />
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-border/70 bg-slate-50/80 p-3">
+          <div className="rounded-md border border-border/70 bg-muted p-3">
             <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <CheckCircle2 className="size-3.5 text-emerald-600" />
+              <CheckCircle2 className="size-3.5 text-[#a4d5ba]" />
               Completed
             </div>
-            <div className="mt-2 text-2xl font-semibold text-slate-950">{stats.completed}</div>
+            <div className="mt-2 text-2xl font-semibold text-foreground">{stats.completed}</div>
           </div>
-          <div className="rounded-2xl border border-border/70 bg-slate-50/80 p-3">
+          <div className="rounded-md border border-border/70 bg-muted p-3">
             <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <Clock3 className="size-3.5 text-amber-600" />
+              <Clock3 className="size-3.5 text-[#e4d3ae]" />
               In progress
             </div>
-            <div className="mt-2 text-2xl font-semibold text-slate-950">{stats.inFlight}</div>
+            <div className="mt-2 text-2xl font-semibold text-foreground">{stats.inFlight}</div>
           </div>
-          <div className="rounded-2xl border border-border/70 bg-slate-50/80 p-3">
+          <div className="rounded-md border border-border/70 bg-muted p-3">
             <div className="text-xs font-medium text-muted-foreground">Average module readiness</div>
-            <div className="mt-2 text-2xl font-semibold text-slate-950">{stats.average}%</div>
+            <div className="mt-2 text-2xl font-semibold text-foreground">{stats.average}%</div>
           </div>
         </div>
       </CardContent>

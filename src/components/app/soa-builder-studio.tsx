@@ -238,10 +238,10 @@ export function SoaBuilderStudio({
         {soaTeachingCardsDetailed.map((card) => (
           <article
             key={card.title.en}
-            className="rounded-[1.75rem] border border-white/70 bg-white/82 p-4 shadow-[0_24px_72px_-48px_rgba(15,23,42,0.35)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-4 shadow-none"
           >
-            <div className="text-sm font-semibold text-slate-950">{card.title.en}</div>
-            <div className="text-sm text-slate-500">{card.title.fr}</div>
+            <div className="text-sm font-semibold text-foreground">{card.title.en}</div>
+            <div className="text-sm text-muted-foreground">{card.title.fr}</div>
             <BilingualCopy
               value={card.body}
               compact
@@ -251,13 +251,13 @@ export function SoaBuilderStudio({
         ))}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[0.82fr_1.18fr]">
-        <aside className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+        <aside className="min-w-0 space-y-5 rounded-md border border-border bg-card p-5 shadow-none">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Scenario
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Choose business context
             </h3>
           </div>
@@ -267,10 +267,10 @@ export function SoaBuilderStudio({
                 key={scenario.id}
                 type="button"
                 className={cn(
-                  "w-full rounded-[1.5rem] border p-4 text-left transition",
+                  "w-full rounded-md border p-4 text-left transition",
                   scenario.id === activeScenario.id
-                    ? "border-slate-950 bg-slate-950 text-white"
-                    : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-white",
+                    ? "border-primary bg-[#303449] text-white"
+                    : "border-border bg-muted hover:border-border hover:bg-card",
                 )}
                 onClick={() => setScenarioId(scenario.id)}
               >
@@ -280,9 +280,9 @@ export function SoaBuilderStudio({
             ))}
           </div>
 
-          <div className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              <Search className="size-3.5 text-slate-700" />
+          <div className="rounded-md border border-border bg-muted p-4">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <Search className="size-3.5 text-[#c1c3ca]" />
               Find controls
             </div>
             <Input
@@ -297,10 +297,10 @@ export function SoaBuilderStudio({
                   key={category}
                   type="button"
                   className={cn(
-                    "rounded-full border px-3 py-2 text-sm transition",
+                    "rounded-md border px-3 py-2 text-sm transition",
                     activeCategory === category
-                      ? "border-slate-950 bg-slate-950 text-white"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                      ? "border-primary bg-[#303449] text-white"
+                      : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                   )}
                   onClick={() => setActiveCategory(category)}
                 >
@@ -316,26 +316,26 @@ export function SoaBuilderStudio({
                 key={control.code}
                 type="button"
                 className={cn(
-                  "w-full rounded-[1.4rem] border p-3 text-left transition",
+                  "w-full rounded-md border p-3 text-left transition",
                   control.code === activeControl?.code
-                    ? "border-slate-950 bg-slate-950 text-white"
-                    : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
+                    ? "border-primary bg-[#303449] text-white"
+                    : "border-border bg-card hover:border-border hover:bg-muted",
                 )}
                 onClick={() => setSelectedCode(control.code)}
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge
                     variant="outline"
                     className={cn(
-                      "rounded-full",
+                      "rounded-md",
                       control.code === activeControl?.code
-                        ? "border-white/30 bg-white/10 text-white"
-                        : "border-slate-200 bg-slate-50 text-slate-700",
+                        ? "border-border bg-card text-white"
+                        : "border-border bg-muted text-[#c1c3ca]",
                     )}
                   >
                     {control.code}
                   </Badge>
-                  <span className="text-xs uppercase tracking-[0.18em] opacity-70">
+                  <span className="text-xs uppercase tracking-normal opacity-70">
                     {control.category}
                   </span>
                 </div>
@@ -346,29 +346,29 @@ export function SoaBuilderStudio({
           </div>
         </aside>
 
-        <div className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <div className="min-w-0 space-y-5 rounded-md border border-border bg-card p-6 shadow-none">
           {activeControl && activeEntry ? (
             <>
               <div className="flex flex-wrap items-center gap-3">
-                <Badge className="rounded-full bg-slate-950 text-white">{activeControl.code}</Badge>
-                <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+                <Badge className="rounded-md bg-[#303449] text-white">{activeControl.code}</Badge>
+                <Badge variant="outline" className="rounded-md border-border bg-muted">
                   {activeControl.category}
                 </Badge>
-                <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+                <Badge variant="outline" className="rounded-md border-border bg-muted">
                   {activeControl.controlType}
                 </Badge>
               </div>
 
               <div>
-                <h3 className="text-3xl font-semibold text-slate-950">{activeControl.name.en}</h3>
-                <p className="mt-2 text-lg text-slate-500">{activeControl.name.fr}</p>
+                <h3 className="text-3xl font-semibold text-foreground">{activeControl.name.en}</h3>
+                <p className="mt-2 text-lg text-muted-foreground">{activeControl.name.fr}</p>
               </div>
 
               <BilingualCopy value={activeControl.shortExplanation} />
 
               <div className="grid gap-4 lg:grid-cols-2">
-                <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-muted p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Applicability
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -383,10 +383,10 @@ export function SoaBuilderStudio({
                         key={value}
                         type="button"
                         className={cn(
-                          "rounded-full border px-3 py-2 text-sm transition",
+                          "rounded-md border px-3 py-2 text-sm transition",
                           activeEntry.applicability === value
-                            ? "border-slate-950 bg-slate-950 text-white"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                            ? "border-primary bg-[#303449] text-white"
+                            : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                         )}
                         onClick={() => updateActiveEntry({ applicability: value })}
                       >
@@ -394,7 +394,7 @@ export function SoaBuilderStudio({
                       </button>
                     ))}
                   </div>
-                  <div className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                  <div className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Implementation status
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -403,10 +403,10 @@ export function SoaBuilderStudio({
                         key={option.value}
                         type="button"
                         className={cn(
-                          "rounded-full border px-3 py-2 text-sm transition",
+                          "rounded-md border px-3 py-2 text-sm transition",
                           activeEntry.implementationStatus === option.value
-                            ? "border-sky-700 bg-sky-50 text-sky-900"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                            ? "border-[#6675a9] bg-[#252c44] text-[#bfc9fa]"
+                            : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                         )}
                         onClick={() => updateActiveEntry({ implementationStatus: option.value })}
                       >
@@ -416,8 +416,8 @@ export function SoaBuilderStudio({
                   </div>
                 </article>
 
-                <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-muted p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Link to treatment logic
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -426,10 +426,10 @@ export function SoaBuilderStudio({
                         key={risk}
                         type="button"
                         className={cn(
-                          "rounded-full border px-3 py-2 text-sm transition",
+                          "rounded-md border px-3 py-2 text-sm transition",
                           activeEntry.linkedRisks.includes(risk)
-                            ? "border-emerald-700 bg-emerald-50 text-emerald-900"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                            ? "border-[#547c65] bg-[#203329] text-[#a4d5ba]"
+                            : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                         )}
                         onClick={() => toggleLinkedRisk(risk)}
                       >
@@ -441,8 +441,8 @@ export function SoaBuilderStudio({
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
-                <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-card p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Business meaning
                   </div>
                   <BilingualCopy
@@ -451,8 +451,8 @@ export function SoaBuilderStudio({
                     containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
                   />
                 </article>
-                <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-card p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Example implementation
                   </div>
                   <BilingualCopy
@@ -464,8 +464,8 @@ export function SoaBuilderStudio({
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
-                <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-muted p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Good rationale
                   </div>
                   <BilingualCopy
@@ -473,7 +473,7 @@ export function SoaBuilderStudio({
                     compact
                     containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
                   />
-                  <div className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                  <div className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Weak rationale
                   </div>
                   <BilingualCopy
@@ -488,19 +488,19 @@ export function SoaBuilderStudio({
                     containerClassName="mt-4 border-0 bg-transparent p-0 shadow-none"
                   />
                 </article>
-                <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <article className="rounded-md border border-border bg-muted p-4">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Expected evidence
                   </div>
-                  <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                  <ul className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
                     {(activeGuidance?.expectedEvidence ?? activeControl.relatedEvidence).map((item) => (
                       <li key={item.en}>
-                        <span className="font-medium text-slate-950">{item.en}</span>
-                        <span className="text-slate-400"> / {item.fr}</span>
+                        <span className="font-medium text-foreground">{item.en}</span>
+                        <span className="text-muted-foreground"> / {item.fr}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                  <div className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Auditor challenge
                   </div>
                   <BilingualCopy
@@ -519,7 +519,7 @@ export function SoaBuilderStudio({
 
               <div className="grid gap-4 lg:grid-cols-2">
                 <label className="block space-y-2">
-                  <span className="text-sm font-medium text-slate-700">
+                  <span className="text-sm font-medium text-[#c1c3ca]">
                     Applicability rationale
                   </span>
                   <Textarea
@@ -530,7 +530,7 @@ export function SoaBuilderStudio({
                   />
                 </label>
                 <label className="block space-y-2">
-                  <span className="text-sm font-medium text-slate-700">
+                  <span className="text-sm font-medium text-[#c1c3ca]">
                     Implementation status rationale
                   </span>
                   <Textarea
@@ -545,7 +545,7 @@ export function SoaBuilderStudio({
               </div>
 
               <label className="block space-y-2">
-                <span className="text-sm font-medium text-slate-700">
+                <span className="text-sm font-medium text-[#c1c3ca]">
                   Evidence expectation or current proof
                 </span>
                 <Textarea
@@ -556,8 +556,8 @@ export function SoaBuilderStudio({
                 />
               </label>
 
-              <article className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <article className="rounded-md border border-border bg-muted p-4">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   Common SoA mistakes
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -565,7 +565,7 @@ export function SoaBuilderStudio({
                     <Badge
                       key={item.en}
                       variant="outline"
-                      className="rounded-full border-slate-200 bg-white px-3 py-2 text-slate-700"
+                      className="rounded-md border-border bg-card px-3 py-2 text-[#c1c3ca]"
                     >
                       {item.en}
                     </Badge>
@@ -573,20 +573,20 @@ export function SoaBuilderStudio({
                 </div>
               </article>
 
-              <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-4">
+              <article className="rounded-md border border-border bg-card p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                       Learner-friendly SoA summary
                     </p>
-                    <h4 className="mt-2 text-xl font-semibold text-slate-950">
+                    <h4 className="mt-2 text-xl font-semibold text-foreground">
                       {summaryRows.length} controls with explicit decisions
                     </h4>
                   </div>
                   <Button
                     type="button"
                     variant="outline"
-                    className="rounded-full"
+                    className="rounded-md"
                     onClick={() => window.print()}
                   >
                     <Download className="size-4" />
@@ -621,46 +621,46 @@ export function SoaBuilderStudio({
                     summaryRows.map(({ control, state }) => (
                       <div
                         key={control.code}
-                        className="rounded-[1.35rem] border border-slate-200 bg-white p-4"
+                        className="rounded-md border border-border bg-card p-4"
                       >
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge className="rounded-full bg-slate-950 text-white">
+                          <Badge className="rounded-md bg-[#303449] text-white">
                             {control.code}
                           </Badge>
                           <Badge
                             variant="outline"
-                            className="rounded-full border-slate-200 bg-slate-50"
+                            className="rounded-md border-border bg-muted"
                           >
                             {state?.applicability}
                           </Badge>
                           <Badge
                             variant="outline"
-                            className="rounded-full border-slate-200 bg-slate-50"
+                            className="rounded-md border-border bg-muted"
                           >
                             {state?.implementationStatus}
                           </Badge>
                           {(state?.linkedRisks.length ?? 0) === 0 &&
                           state?.applicability === "applicable" ? (
-                            <Badge className="rounded-full bg-amber-100 text-amber-900">
+                            <Badge className="rounded-md bg-[#322b20] text-[#e4d3ae]">
                               Missing risk link
                             </Badge>
                           ) : null}
                         </div>
-                        <div className="mt-3 font-medium text-slate-950">{control.name.en}</div>
+                        <div className="mt-3 font-medium text-foreground">{control.name.en}</div>
                         {state?.justification ? (
-                          <p className="mt-2 text-sm leading-6 text-slate-600">
+                          <p className="mt-2 text-sm leading-6 text-[#c1c3ca]">
                             {state.justification}
                           </p>
                         ) : null}
                         {state?.implementationNote ? (
-                          <p className="mt-2 text-sm leading-6 text-slate-600">
-                            <span className="font-medium text-slate-950">Status note:</span>{" "}
+                          <p className="mt-2 text-sm leading-6 text-[#c1c3ca]">
+                            <span className="font-medium text-foreground">Status note:</span>{" "}
                             {state.implementationNote}
                           </p>
                         ) : null}
                         {state?.evidenceNote ? (
-                          <p className="mt-2 text-sm leading-6 text-slate-600">
-                            <span className="font-medium text-slate-950">Evidence:</span>{" "}
+                          <p className="mt-2 text-sm leading-6 text-[#c1c3ca]">
+                            <span className="font-medium text-foreground">Evidence:</span>{" "}
                             {state.evidenceNote}
                           </p>
                         ) : null}
@@ -670,7 +670,7 @@ export function SoaBuilderStudio({
                               <Badge
                                 key={risk}
                                 variant="outline"
-                                className="rounded-full border-slate-200 bg-slate-50"
+                                className="rounded-md border-border bg-muted"
                               >
                                 {risk}
                               </Badge>
@@ -680,7 +680,7 @@ export function SoaBuilderStudio({
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-[1.35rem] border border-dashed border-slate-300 bg-white/70 p-4 text-sm text-slate-500">
+                    <div className="rounded-md border border-dashed border-border bg-card p-4 text-sm text-muted-foreground">
                       Start marking controls as applicable or not applicable to generate the SoA
                       summary.
                     </div>
@@ -695,7 +695,7 @@ export function SoaBuilderStudio({
               />
             </>
           ) : (
-            <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-slate-50/70 p-6 text-sm text-slate-500">
+            <div className="rounded-md border border-dashed border-border bg-muted p-6 text-sm text-muted-foreground">
               No control matches the current filter.
             </div>
           )}
@@ -706,10 +706,10 @@ export function SoaBuilderStudio({
         {controlCategoryOverview.map((category) => (
           <article
             key={category.category}
-            className="rounded-[1.75rem] border border-white/70 bg-white/82 p-4 shadow-[0_24px_72px_-48px_rgba(15,23,42,0.35)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-4 shadow-none"
           >
-            <div className="text-sm font-semibold text-slate-950">{category.category}</div>
-            <div className="mt-1 text-3xl font-semibold text-slate-950">{category.count}</div>
+            <div className="text-sm font-semibold text-foreground">{category.category}</div>
+            <div className="mt-1 text-3xl font-semibold text-foreground">{category.count}</div>
             <BilingualCopy
               value={category.businessLens}
               compact
@@ -734,14 +734,14 @@ function SummaryInsightCard({
   return (
     <div
       className={cn(
-        "rounded-[1.35rem] border p-4",
-        tone === "warn" ? "border-amber-200 bg-amber-50/80" : "border-slate-200 bg-white",
+        "rounded-md border p-4",
+        tone === "warn" ? "border-[#8a7546] bg-[#322b20]" : "border-border bg-card",
       )}
     >
-      <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+      <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
         {label}
       </div>
-      <div className="mt-2 text-3xl font-semibold text-slate-950">{value}</div>
+      <div className="mt-2 text-3xl font-semibold text-foreground">{value}</div>
     </div>
   );
 }

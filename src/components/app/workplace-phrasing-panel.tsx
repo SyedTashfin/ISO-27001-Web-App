@@ -34,41 +34,41 @@ export function WorkplacePhrasingPanel({
   return (
     <section className="space-y-4">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+        <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
           {title}
         </p>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{description}</p>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-[#c1c3ca]">{description}</p>
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         {phrases.map((phrase) => (
           <article
             key={phrase.id}
-            className="rounded-[1.75rem] border border-white/70 bg-white/82 p-5 shadow-[0_24px_72px_-48px_rgba(15,23,42,0.35)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-5 shadow-none"
           >
             <div className="flex flex-wrap items-center gap-3">
-              <div className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <div className="text-sm font-semibold uppercase tracking-normal text-muted-foreground">
                 {phrase.situation.en}
               </div>
-              <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+              <Badge variant="outline" className="rounded-md border-border bg-muted">
                 {phrase.category}
               </Badge>
             </div>
-            <div className="mt-4 rounded-[1.5rem] border border-sky-200 bg-sky-50/80 p-4">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
+            <div className="mt-4 rounded-md border border-[#6675a9] bg-[#252c44] p-4">
+              <div className="text-xs font-semibold uppercase tracking-normal text-[#bfc9fa]">
                 English
               </div>
-              <p className="mt-2 text-sm leading-6 text-slate-800">{phrase.english}</p>
+              <p className="mt-2 text-sm leading-6 text-foreground">{phrase.english}</p>
             </div>
-            <div className="mt-4 rounded-[1.5rem] border border-emerald-200 bg-emerald-50/80 p-4">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
+            <div className="mt-4 rounded-md border border-[#547c65] bg-[#203329] p-4">
+              <div className="text-xs font-semibold uppercase tracking-normal text-[#a4d5ba]">
                 Français
               </div>
-              <p className="mt-2 text-sm leading-6 text-slate-800">{phrase.french}</p>
+              <p className="mt-2 text-sm leading-6 text-foreground">{phrase.french}</p>
             </div>
             <BilingualCopy
               value={phrase.note}
               compact
-              containerClassName="mt-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
+              containerClassName="mt-4 rounded-md border border-border bg-muted p-4"
             />
           </article>
         ))}

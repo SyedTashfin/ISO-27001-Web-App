@@ -85,9 +85,9 @@ export function RiskTreatmentStudio({
 
   const [entries, setEntries] = useState<RiskRegisterEntry[]>(() => {
     const store = readSimulationStore();
-    const bucket = store.risk_lab as { entries?: RiskRegisterEntry[] } | undefined;
+    const bucket = store.risk_lab as { scenarioId?: string; entries?: RiskRegisterEntry[] } | undefined;
 
-    return bucket?.entries?.length ? bucket.entries : [createEntry(activeScenario, 1)];
+    return bucket?.scenarioId === activeScenario.id && bucket.entries?.length ? bucket.entries : [createEntry(activeScenario, 1)];
   });
 
   useEffect(() => {
@@ -133,7 +133,10 @@ export function RiskTreatmentStudio({
   }
 
   function addEntry() {
-    setEntries((current) => [...current, createEntry(activeScenario, current.length + 1)]);
+    setEntries((current) => {
+      const next = Math.max(0, ...current.map((entry) => Number(entry.id.split("-").at(-1)) || 0)) + 1;
+      return [...current, createEntry(activeScenario, next)];
+    });
   }
 
   function removeEntry(entryId: string) {
@@ -172,12 +175,12 @@ export function RiskTreatmentStudio({
   return (
     <section className="space-y-6">
       <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
-        <aside className="space-y-4 rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <aside className="space-y-4 rounded-md border border-border bg-card p-5 shadow-none">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Company scenarios
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Start with business context
             </h3>
           </div>
@@ -186,10 +189,10 @@ export function RiskTreatmentStudio({
               key={scenario.id}
               type="button"
               className={cn(
-                "w-full rounded-[1.6rem] border p-4 text-left transition",
+                "w-full rounded-md border p-4 text-left transition",
                 scenario.id === activeScenario.id
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-white",
+                  ? "border-primary bg-[#303449] text-white"
+                  : "border-border bg-muted hover:border-border hover:bg-card",
               )}
               onClick={() => loadScenario(scenario)}
             >
@@ -197,15 +200,15 @@ export function RiskTreatmentStudio({
                 <Badge
                   variant="outline"
                   className={cn(
-                    "rounded-full",
+                    "rounded-md",
                     scenario.id === activeScenario.id
-                      ? "border-white/30 bg-white/10 text-white"
-                      : "border-slate-200 bg-white text-slate-700",
+                      ? "border-border bg-card text-white"
+                      : "border-border bg-card text-[#c1c3ca]",
                   )}
                 >
                   {scenario.company}
                 </Badge>
-                <span className="text-xs uppercase tracking-[0.18em] opacity-75">
+                <span className="text-xs uppercase tracking-normal opacity-75">
                   {scenario.sector.en}
                 </span>
               </div>
@@ -215,13 +218,13 @@ export function RiskTreatmentStudio({
           ))}
         </aside>
 
-        <div className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <div className="space-y-5 rounded-md border border-border bg-card p-6 shadow-none">
           <div className="flex flex-wrap items-center gap-3">
-            <Badge className="rounded-full bg-slate-950 text-white">{activeScenario.company}</Badge>
-            <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+            <Badge className="rounded-md bg-[#303449] text-white">{activeScenario.company}</Badge>
+            <Badge variant="outline" className="rounded-md border-border bg-muted">
               {activeScenario.location.en}
             </Badge>
-            <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50">
+            <Badge variant="outline" className="rounded-md border-border bg-muted">
               {activeScenario.sector.en}
             </Badge>
           </div>
@@ -245,17 +248,17 @@ export function RiskTreatmentStudio({
         </div>
       </div>
 
-      <section className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+      <section className="space-y-5 rounded-md border border-border bg-card p-6 shadow-none">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
               Risk register builder
             </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+            <h3 className="mt-2 text-2xl font-semibold text-foreground">
               Build risk statements with treatment and controls
             </h3>
           </div>
-          <Button type="button" className="rounded-full" onClick={addEntry}>
+          <Button type="button" className="rounded-md" onClick={addEntry}>
             Add risk row
           </Button>
         </div>
@@ -264,24 +267,24 @@ export function RiskTreatmentStudio({
           {registerRows.map((entry, index) => (
             <article
               key={entry.id}
-              className="rounded-[1.85rem] border border-slate-200/80 bg-slate-50/70 p-5"
+              className="rounded-md border border-border bg-muted p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Badge className="rounded-full bg-slate-950 text-white">Risk {index + 1}</Badge>
-                  <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+                  <Badge className="rounded-md bg-[#303449] text-white">Risk {index + 1}</Badge>
+                  <Badge variant="outline" className="rounded-md border-border bg-card">
                     Score {entry.riskScore}
                   </Badge>
                   <Badge
                     className={cn(
-                      "rounded-full",
+                      "rounded-md",
                       entry.band === "Severe"
-                        ? "bg-rose-100 text-rose-900"
+                        ? "bg-[#362628] text-[#efb3ad]"
                         : entry.band === "High"
-                          ? "bg-amber-100 text-amber-900"
+                          ? "bg-[#322b20] text-[#e4d3ae]"
                           : entry.band === "Medium"
-                            ? "bg-sky-100 text-sky-900"
-                            : "bg-emerald-100 text-emerald-900",
+                            ? "bg-[#252c44] text-[#bfc9fa]"
+                            : "bg-[#203329] text-[#a4d5ba]",
                     )}
                   >
                     {entry.band}
@@ -291,7 +294,7 @@ export function RiskTreatmentStudio({
                   <Button
                     type="button"
                     variant="outline"
-                    className="rounded-full"
+                    className="rounded-md"
                     onClick={() => removeEntry(entry.id)}
                   >
                     Remove
@@ -334,7 +337,7 @@ export function RiskTreatmentStudio({
               </div>
 
               <div className="mt-5">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   Treatment
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -343,10 +346,10 @@ export function RiskTreatmentStudio({
                       key={option.value}
                       type="button"
                       className={cn(
-                        "rounded-full border px-3 py-2 text-sm transition",
+                        "rounded-md border px-3 py-2 text-sm transition",
                         entry.treatment === option.value
-                          ? "border-slate-950 bg-slate-950 text-white"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                          ? "border-primary bg-[#303449] text-white"
+                          : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                       )}
                       title={option.description}
                       onClick={() => updateEntry(entry.id, { treatment: option.value })}
@@ -358,7 +361,7 @@ export function RiskTreatmentStudio({
               </div>
 
               <div className="mt-5">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   Map controls to this treated risk
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -367,10 +370,10 @@ export function RiskTreatmentStudio({
                       key={controlCode}
                       type="button"
                       className={cn(
-                        "rounded-full border px-3 py-2 text-sm transition",
+                        "rounded-md border px-3 py-2 text-sm transition",
                         entry.controls.includes(controlCode)
-                          ? "border-sky-700 bg-sky-50 text-sky-900"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+                          ? "border-[#6675a9] bg-[#252c44] text-[#bfc9fa]"
+                          : "border-border bg-card text-[#c1c3ca] hover:border-border hover:bg-muted",
                       )}
                       onClick={() => toggleControl(entry.id, controlCode)}
                     >
@@ -385,14 +388,14 @@ export function RiskTreatmentStudio({
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1.06fr_0.94fr]">
-        <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <article className="rounded-md border border-border bg-card p-6 shadow-none">
           <div className="flex items-center gap-3">
-            <Calculator className="size-5 text-slate-700" />
+            <Calculator className="size-5 text-[#c1c3ca]" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                 Risk register view
               </p>
-              <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+              <h3 className="mt-2 text-2xl font-semibold text-foreground">
                 Generated learner-friendly register
               </h3>
             </div>
@@ -401,22 +404,22 @@ export function RiskTreatmentStudio({
             {registerRows.map((entry) => (
               <div
                 key={entry.id}
-                className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4"
+                className="rounded-md border border-border bg-muted p-4"
               >
-                <div className="text-sm font-medium text-slate-950">
+                <div className="text-sm font-medium text-foreground">
                   {entry.asset} exposed to {entry.threat}
                 </div>
-                <div className="mt-1 text-sm text-slate-500">
+                <div className="mt-1 text-sm text-muted-foreground">
                   Vulnerability: {entry.vulnerability}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+                  <Badge variant="outline" className="rounded-md border-border bg-card">
                     Likelihood {entry.likelihood}
                   </Badge>
-                  <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+                  <Badge variant="outline" className="rounded-md border-border bg-card">
                     Impact {entry.impact}
                   </Badge>
-                  <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+                  <Badge variant="outline" className="rounded-md border-border bg-card">
                     Treatment {entry.treatment}
                   </Badge>
                 </div>
@@ -425,23 +428,23 @@ export function RiskTreatmentStudio({
           </div>
         </article>
 
-        <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+        <article className="rounded-md border border-border bg-card p-6 shadow-none">
           <div className="flex items-center gap-3">
-            <ShieldPlus className="size-5 text-sky-700" />
+            <ShieldPlus className="size-5 text-[#bfc9fa]" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">
                 SoA linkage
               </p>
-              <h3 className="mt-2 text-2xl font-semibold text-slate-950">
+              <h3 className="mt-2 text-2xl font-semibold text-foreground">
                 Move treated risks into applicability logic
               </h3>
             </div>
           </div>
-          <div className="mt-5 rounded-[1.75rem] border border-slate-200/80 bg-slate-50/75 p-4">
-            <div className="text-sm font-medium text-slate-950">
+          <div className="mt-5 rounded-md border border-border bg-muted p-4">
+            <div className="text-sm font-medium text-foreground">
               {selectedControlCount} unique controls selected
             </div>
-            <div className="mt-2 text-sm leading-6 text-slate-600">
+            <div className="mt-2 text-sm leading-6 text-[#c1c3ca]">
               Use the dedicated SoA builder to mark controls as applicable or not applicable, add
               justification, and export a learner-friendly SoA summary.
             </div>
@@ -450,7 +453,7 @@ export function RiskTreatmentStudio({
                 const control = controlLibraryEntries.find((item) => item.code === code);
 
                 return (
-                  <Badge key={code} variant="outline" className="rounded-full border-slate-200 bg-white">
+                  <Badge key={code} variant="outline" className="rounded-md border-border bg-card">
                     {code}
                     {control ? ` ${control.name.en}` : ""}
                   </Badge>
@@ -460,7 +463,7 @@ export function RiskTreatmentStudio({
           </div>
           <Link
             href={`/practice/soa-builder?scenario=${activeScenario.id}`}
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
+            className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#303449] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#303449]"
           >
             Open the SoA builder
             <ArrowRight className="size-4" />
@@ -473,9 +476,9 @@ export function RiskTreatmentStudio({
 
 function MiniListCard({ title, items }: { title: string; items: string[] }) {
   return (
-    <article className="rounded-[1.5rem] border border-slate-200/80 bg-slate-50/75 p-4">
-      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{title}</div>
-      <ul className="mt-3 space-y-2 text-sm text-slate-700">
+    <article className="rounded-md border border-border bg-muted p-4">
+      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{title}</div>
+      <ul className="mt-3 space-y-2 text-sm text-[#c1c3ca]">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -497,9 +500,9 @@ function SelectField({
 }) {
   return (
     <label className="space-y-2">
-      <span className="text-sm font-medium text-slate-700">{label}</span>
+      <span className="text-sm font-medium text-[#c1c3ca]">{label}</span>
       <select
-        className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-slate-400"
+        className="h-11 w-full rounded-md border border-border bg-card px-3 text-sm text-[#c1c3ca] outline-none transition focus:border-border"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
@@ -525,8 +528,8 @@ function SliderField({
   return (
     <label className="space-y-2">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-slate-700">{label}</span>
-        <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+        <span className="text-sm font-medium text-[#c1c3ca]">{label}</span>
+        <Badge variant="outline" className="rounded-md border-border bg-card">
           {value}
         </Badge>
       </div>
@@ -536,7 +539,7 @@ function SliderField({
         max={5}
         step={1}
         value={value}
-        className="w-full accent-slate-950"
+        className="w-full accent-primary"
         onChange={(event) => onChange(Number(event.target.value))}
       />
     </label>

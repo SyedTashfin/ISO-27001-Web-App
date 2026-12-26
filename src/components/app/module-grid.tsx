@@ -1,141 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  AlertTriangle,
-  ArrowRight,
-  BookOpen,
-  Briefcase,
-  ClipboardCheck,
-  FileText,
-  GraduationCap,
-  Languages,
-  LayoutGrid,
-  Network,
-  Rocket,
-  ScrollText,
-  ShieldAlert,
-  ShieldCheck,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
+import { CheckCircle2, ChevronRight, Circle } from "lucide-react";
 import { learningModules, type LearningModule } from "@/lib/platform-data";
-import { storageKeys } from "@/lib/storage";
-import { useMemo, useState } from "react";
+import { readStorageItem, storageKeys, subscribeToStorageKey } from "@/lib/storage";
+import { useMemo, useSyncExternalStore } from "react";
 import { useLanguageMode } from "@/components/app/language-provider";
 import { cn } from "@/lib/utils";
 
-const iconMap = {
-  AlertTriangle,
-  ClipboardCheck,
-  BookOpen,
-  Briefcase,
-  FileText,
-  GraduationCap,
-  Languages,
-  LayoutGrid,
-  Network,
-  Rocket,
-  ScrollText,
-  ShieldAlert,
-  ShieldCheck,
-} as const;
+type ProgressRecord = Record<string, { completed?: boolean; progressPercent?: number }>;
+const subscribe = (callback: () => void) => subscribeToStorageKey(storageKeys.moduleProgress, callback);
+const getSnapshot = () => readStorageItem(storageKeys.moduleProgress);
+const getServerSnapshot = () => null;
 
-type ProgressRecord = Record<
-  string,
-  {
-    completed?: boolean;
-    progressPercent?: number;
-  }
->;
+export function useModuleProgress(): ProgressRecord {
+  const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return useMemo(() => {
+    try {
+      const parsed = raw ? JSON.parse(raw) : {};
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+      const entries: ProgressRecord = {};
+      for (const entry of learningModules) {
+        const value = parsed[entry.slug];
+        if (!value || typeof value !== "object") continue;
+        const progress = value.progressPercent;
+        entries[entry.slug] = {
+          completed: value.completed === true,
+          progressPercent: typeof progress === "number" && Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : 0,
+        };
+      }
+      return entries;
+    } catch { return {}; }
+  }, [raw]);
+}
 
-export function ModuleGrid({
-  modules = learningModules,
-  className,
-}: {
-  modules?: LearningModule[];
-  className?: string;
-}) {
+export function ModuleGrid({ modules = learningModules, className }: { modules?: LearningModule[]; className?: string }) {
   const { mode } = useLanguageMode();
   const lang = mode === "fr" ? "fr" : "en";
-
-  const [progress] = useState<ProgressRecord>(() => {
-    if (typeof window === "undefined") {
-      return {};
-    }
-
-    const saved = window.localStorage.getItem(storageKeys.moduleProgress);
-
-    if (!saved) {
-      return {};
-    }
-
-    try {
-      return JSON.parse(saved) as ProgressRecord;
-    } catch {
-      return {};
-    }
-  });
-
-  const cards = useMemo(
-    () =>
-      modules.map((module, index) => {
-        const Icon = iconMap[module.icon as keyof typeof iconMap] ?? ShieldCheck;
-        const moduleProgress = progress[module.slug]?.progressPercent ?? 0;
-        const isComplete = progress[module.slug]?.completed ?? false;
-
-        return (
-          <motion.article
-            key={module.slug}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.35, delay: index * 0.03 }}
-            className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/80 p-5 transition hover:border-slate-300 hover:bg-white hover:shadow-lg"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition group-hover:bg-slate-950 group-hover:text-white">
-                  <Icon className="size-5" />
-                </div>
-                <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50 text-xs text-slate-600">
-                  {module.level[lang]}
-                </Badge>
-              </div>
-              <span className="text-xs text-slate-400">{module.durationMinutes} min</span>
-            </div>
-
-            <div className="mt-4">
-              <h3 className="text-lg font-semibold text-slate-950">{module.title[lang]}</h3>
-              <p className="mt-1.5 text-sm leading-6 text-slate-500">
-                {module.summary[lang]}
-              </p>
-            </div>
-
-            <div className="mt-4 space-y-2">
-              <div className="flex items-center justify-between text-xs text-slate-400">
-                <span>{isComplete ? "Completed" : "Progress"}</span>
-                <span>{isComplete ? "100%" : `${moduleProgress}%`}</span>
-              </div>
-              <Progress
-                value={isComplete ? 100 : moduleProgress}
-                className={cn("h-1.5 bg-slate-100", isComplete && "[&>div]:bg-emerald-600")}
-              />
-            </div>
-
-            <Link
-              href={`/learn/${module.slug}`}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 transition group-hover:text-slate-950"
-            >
-              {lang === "fr" ? "Ouvrir" : "Open module"}
-              <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
-            </Link>
-          </motion.article>
-        );
-      }),
-    [modules, progress, lang],
-  );
-
-  return <div className={cn("grid gap-4 lg:grid-cols-2 xl:grid-cols-3", className)}>{cards}</div>;
+  const progress = useModuleProgress();
+  return <ol className={cn("lab-module-list", className)}>{modules.map((module) => {
+    const completed = progress[module.slug]?.completed === true;
+    const percent = progress[module.slug]?.progressPercent ?? 0;
+    const index = learningModules.findIndex((entry) => entry.slug === module.slug) + 1;
+    return <li key={module.slug}><Link className="lab-module-row" href={`/learn/${module.slug}`}><span className="lab-mono lab-module-index">{String(index).padStart(2,"0")}</span><span className="lab-module-name"><strong>{module.title[lang]}</strong><small>{module.summary[lang]}</small></span><span className="lab-module-meta"><span>{module.durationMinutes} min</span><span className={completed ? "lab-done" : ""}>{completed ? <CheckCircle2 size={15} aria-hidden /> : <Circle size={14} aria-hidden />}{completed ? (lang === "fr" ? "Terminé" : "Completed") : percent > 0 ? `${percent}%` : (lang === "fr" ? "À faire" : "Not started")}</span></span><ChevronRight size={16} aria-hidden /></Link></li>;
+  })}</ol>;
 }

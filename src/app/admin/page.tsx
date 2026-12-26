@@ -11,10 +11,10 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
-        <Badge className="rounded-full bg-slate-950 text-white">Admin / Content Studio</Badge>
-        <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950">
+    <main className="lab-page">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
+        <Badge className="rounded-md bg-[#303449] text-white">Admin / Content Studio</Badge>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
           Edit bilingual lessons, glossary terms, practice prompts, scenarios, and finding cases
         </h1>
         <BilingualCopy

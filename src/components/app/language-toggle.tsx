@@ -17,7 +17,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       size="sm"
       variant="outline"
       className={cn(
-        "gap-2 rounded-full border-slate-200 bg-white/80 px-3.5 text-xs font-semibold text-slate-700 backdrop-blur-sm hover:bg-white hover:text-slate-950",
+        "gap-2 rounded-md border-border bg-card px-3.5 text-xs font-semibold text-[#c1c3ca]  hover:bg-card hover:text-foreground",
         className,
       )}
       onClick={() => setMode(nextMode)}

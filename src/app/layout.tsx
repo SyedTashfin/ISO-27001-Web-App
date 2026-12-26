@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import "./globals.css";
+import { LocalizedInline } from "@/components/app/localized-inline";
 import { LanguageProvider } from "@/components/app/language-provider";
 import { SiteHeader } from "@/components/app/site-header";
 import { SiteFooter } from "@/components/app/site-footer";
@@ -43,13 +44,12 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body>
+      <body className="dark">
         <LanguageProvider>
-          <div className="relative flex min-h-screen flex-col">
-            <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(148,163,184,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.08)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(circle_at_center,black,transparent_82%)]" />
+          <div className="lab-shell">
+            <a className="lab-skip-link" href="#workspace-content"><LocalizedInline value={{en:"Skip to content",fr:"Aller au contenu"}} /></a>
             <SiteHeader initialEmail={initialEmail} />
-            <div className="flex-1">{children}</div>
-            <SiteFooter />
+            <div className="lab-main" id="workspace-content" tabIndex={-1}>{children}<SiteFooter /></div>
           </div>
           <Toaster richColors position="top-right" />
         </LanguageProvider>

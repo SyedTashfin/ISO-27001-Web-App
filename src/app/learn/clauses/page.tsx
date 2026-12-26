@@ -4,10 +4,10 @@ import { ClauseExplorer } from "@/components/app/clause-explorer";
 
 export default function ClauseExplorerPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
-        <Badge className="rounded-full bg-slate-950 text-white">Clause explorer</Badge>
-        <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950">
+    <main className="lab-page">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
+        <Badge className="rounded-md bg-[#303449] text-white">Clause explorer</Badge>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
           Explore clauses 4 to 10 with business meaning, evidence, and example nonconformities
         </h1>
         <BilingualCopy

@@ -1,3 +1,4 @@
+import { LocalPractice } from "@/components/app/local-practice";
 import { evidenceCategoryGuides } from "@/lib/practical-learning-data";
 import { Badge } from "@/components/ui/badge";
 import { BilingualCopy } from "@/components/app/bilingual-copy";
@@ -5,10 +6,10 @@ import { AuditEvidencePractice } from "@/components/app/audit-evidence-practice"
 
 export default function AuditEvidencePracticePage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
-        <Badge className="rounded-full bg-slate-950 text-white">Audit evidence practice</Badge>
-        <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950">
+    <main className="lab-page">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
+        <Badge className="rounded-md bg-[#303449] text-white">Audit evidence practice</Badge>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
           Learn how auditors think about evidence quality, sampling, and systemic weakness
         </h1>
         <BilingualCopy
@@ -24,23 +25,23 @@ export default function AuditEvidencePracticePage() {
         {evidenceCategoryGuides.map((guide) => (
           <article
             key={guide.category}
-            className="rounded-[1.75rem] border border-white/70 bg-white/82 p-5 shadow-[0_24px_72px_-48px_rgba(15,23,42,0.35)] backdrop-blur-sm"
+            className="rounded-md border border-border bg-card p-5 shadow-none"
           >
-            <div className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+            <div className="text-sm font-semibold uppercase tracking-normal text-muted-foreground">
               {guide.title.en}
             </div>
             <BilingualCopy
               value={guide.description}
               compact
-              containerClassName="mt-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4"
+              containerClassName="mt-4 rounded-md border border-border bg-muted p-4"
             />
-            <div className="mt-4 space-y-3 text-sm text-slate-700">
+            <div className="mt-4 space-y-3 text-sm text-[#c1c3ca]">
               <div>
-                <span className="font-semibold text-slate-950">Strong signal:</span>{" "}
+                <span className="font-semibold text-foreground">Strong signal:</span>{" "}
                 {guide.strongSignal.en}
               </div>
               <div>
-                <span className="font-semibold text-slate-950">Weak signal:</span>{" "}
+                <span className="font-semibold text-foreground">Weak signal:</span>{" "}
                 {guide.weakSignal.en}
               </div>
             </div>
@@ -49,7 +50,7 @@ export default function AuditEvidencePracticePage() {
       </section>
 
       <section className="mt-10">
-        <AuditEvidencePractice />
+        <LocalPractice><AuditEvidencePractice /></LocalPractice>
       </section>
     </main>
   );

@@ -219,17 +219,17 @@ export function MockExamStudio() {
 
   return (
     <section className="space-y-8">
-      <section className="rounded-[2.5rem] border border-white/70 bg-white/82 p-6 shadow-[0_34px_90px_-56px_rgba(15,23,42,0.42)] backdrop-blur-sm md:p-8">
+      <section className="rounded-md border border-border bg-card p-6 shadow-none md:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-3xl">
-            <Badge className="rounded-full bg-slate-950 text-white">Mock Exam</Badge>
-            <h1 className="mt-6 text-4xl font-semibold tracking-tight text-slate-950 md:text-5xl">
-              <LocalizedInline value={{ en: "Test your ISO 27001 readiness", fr: "Testez votre niveau de préparation ISO 27001" }} />
+            <Badge className="rounded-md bg-[#303449] text-white">Mock Exam</Badge>
+            <h1 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
+              <LocalizedInline value={{ en: "Timed practice exam", fr: "Examen blanc chronométré" }} />
             </h1>
             <BilingualCopy
               value={{
-                en: "This is the exam-prep layer of the app: realistic questions, timed pressure, bilingual understanding, and detailed explanations that teach after scoring.",
-                fr: "Il s'agit de la couche préparation à l'examen de l'application : questions réalistes, pression temporelle, compréhension bilingue et explications détaillées qui enseignent après la notation.",
+                en: "Choose a timed question set, answer realistic scenarios, and review explanations after scoring. This is training, not an accredited exam.",
+                fr: "Choisissez un ensemble de questions chronométrées, répondez à des situations réalistes et consultez les explications après la notation. Ce n’est pas un examen accrédité.",
               }}
               containerClassName="mt-4"
             />
@@ -240,19 +240,19 @@ export function MockExamStudio() {
             </div>
           </div>
 
-          <div className="grid min-w-[280px] gap-3 rounded-[2rem] border border-slate-200/80 bg-slate-50/80 p-4">
-            <div className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Latest signal</div>
-            <div className="text-3xl font-semibold text-slate-950">
+          <div className="grid min-w-0 lg:min-w-[220px] gap-3 rounded-md border border-border bg-muted p-4">
+            <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">Latest signal</div>
+            <div className="text-3xl font-semibold text-foreground">
               {latestResult ? `${latestResult.percent}%` : "No score yet"}
             </div>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#c1c3ca]">
               {latestResult
                 ? `${latestResult.score}/${latestResult.maxScore} in ${getDefinition(latestResult.mode as MockExamMode).title.en}`
                 : "Complete a mock exam to surface weak domains and raise readiness scoring."}
             </p>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 transition hover:text-slate-950"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#c1c3ca] transition hover:text-foreground"
             >
               View dashboard impact
               <ArrowRight className="size-4" />
@@ -267,10 +267,10 @@ export function MockExamStudio() {
             key={item.id}
             type="button"
             className={cn(
-              "rounded-[2rem] border p-5 text-left shadow-[0_24px_72px_-48px_rgba(15,23,42,0.3)] transition hover:-translate-y-0.5",
+              "rounded-md border p-5 text-left shadow-none transition hover:-translate-y-0.5",
               selectedMode === item.id
-                ? "border-slate-950 bg-slate-950 text-white"
-                : "border-white/70 bg-white/82 text-slate-950",
+                ? "border-primary bg-[#303449] text-white"
+                : "border-border bg-card text-foreground",
             )}
             onClick={() => setSelectedMode(item.id)}
           >
@@ -279,11 +279,11 @@ export function MockExamStudio() {
                 <div className="text-lg font-semibold">
                   <LocalizedInline value={item.title} />
                 </div>
-                <div className={cn("mt-2 text-sm leading-6", selectedMode === item.id ? "text-white/80" : "text-slate-600")}>
+                <div className={cn("mt-2 text-sm leading-6", selectedMode === item.id ? "text-white/80" : "text-[#c1c3ca]")}>
                   <LocalizedInline value={item.description} />
                 </div>
               </div>
-              <div className={cn("rounded-full px-3 py-1 text-xs font-semibold", selectedMode === item.id ? "bg-white/15 text-white" : "bg-slate-100 text-slate-700")}>
+              <div className={cn("rounded-md px-3 py-1 text-xs font-semibold", selectedMode === item.id ? "bg-card text-white" : "bg-muted text-[#c1c3ca]")}>
                 {item.questionCount} q / {item.minutes} min
               </div>
             </div>
@@ -293,10 +293,10 @@ export function MockExamStudio() {
 
       {status !== "running" ? (
         <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
             <div className="flex items-center gap-2">
-              <Sparkles className="size-5 text-violet-600" />
-              <h2 className="text-2xl font-semibold text-slate-950">
+              <Sparkles className="size-5 text-[#d4c3f1]" />
+              <h2 className="text-2xl font-semibold text-foreground">
                 <LocalizedInline value={getDefinition(selectedMode).title} />
               </h2>
             </div>
@@ -308,20 +308,20 @@ export function MockExamStudio() {
               <ExamMetaCard label="Focus" value={getDefinition(selectedMode).topics.map((topic) => mockExamTopicLabels[topic].en).slice(0, 2).join(" + ")} />
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button onClick={() => startExam(selectedMode)} className="rounded-full">
+              <Button onClick={() => startExam(selectedMode)} className="rounded-md">
                 Start exam
                 <ArrowRight className="ml-2 size-4" />
               </Button>
-              <Link href="/practice" className="inline-flex h-10 items-center rounded-full border border-slate-300 bg-white/70 px-5 text-sm font-medium text-slate-700 transition hover:bg-white">
+              <Link href="/practice" className="inline-flex h-10 items-center rounded-md border border-border bg-card px-5 text-sm font-medium text-[#c1c3ca] transition hover:bg-card">
                 Go to practice lab
               </Link>
             </div>
           </article>
 
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
             <div className="flex items-center gap-2">
-              <FileCheck2 className="size-5 text-slate-900" />
-              <h2 className="text-2xl font-semibold text-slate-950">What makes this credible</h2>
+              <FileCheck2 className="size-5 text-foreground" />
+              <h2 className="text-2xl font-semibold text-foreground">What makes this credible</h2>
             </div>
             <div className="mt-5 space-y-3">
               {[
@@ -330,17 +330,17 @@ export function MockExamStudio() {
                 "The review mode explains why correct answers are right and why bad instincts fail.",
                 "The bilingual mode keeps the exam useful for English/French work contexts in France.",
               ].map((item) => (
-                <div key={item} className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 text-sm leading-6 text-slate-700">
+                <div key={item} className="rounded-md border border-border bg-muted p-4 text-sm leading-6 text-[#c1c3ca]">
                   {item}
                 </div>
               ))}
             </div>
             {weakDomains.length > 0 ? (
-              <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/80 p-4">
-                <div className="text-sm font-semibold text-amber-900">Weakest recent domains</div>
+              <div className="mt-6 rounded-md border border-[#8a7546] bg-[#322b20] p-4">
+                <div className="text-sm font-semibold text-[#e4d3ae]">Weakest recent domains</div>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {weakDomains.map((entry) => (
-                    <Badge key={entry.topic} className="rounded-full bg-white text-amber-900">
+                    <Badge key={entry.topic} className="rounded-md bg-card text-[#e4d3ae]">
                       {mockExamTopicLabels[entry.topic as keyof typeof mockExamTopicLabels]?.en ?? entry.topic}: {entry.percent}%
                     </Badge>
                   ))}
@@ -353,25 +353,25 @@ export function MockExamStudio() {
 
       {status === "running" && currentQuestion ? (
         <section className="grid gap-6 xl:grid-cols-[0.78fr_1.22fr]">
-          <aside className="space-y-5 rounded-[2rem] border border-white/70 bg-white/82 p-5 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+          <aside className="space-y-5 rounded-md border border-border bg-card p-5 shadow-none">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Live exam</div>
-                <div className="mt-1 text-xl font-semibold text-slate-950">
+                <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">Live exam</div>
+                <div className="mt-1 text-xl font-semibold text-foreground">
                   <LocalizedInline value={definition.title} />
                 </div>
               </div>
-              <div className="rounded-full bg-slate-950 px-3 py-1.5 text-sm font-medium text-white">
+              <div className="rounded-md bg-[#303449] px-3 py-1.5 text-sm font-medium text-white">
                 <AlarmClock className="mr-1 inline size-4" />
                 {formatRemaining(remainingSeconds ?? 0)}
               </div>
             </div>
             <div>
-              <div className="mb-2 flex items-center justify-between text-sm text-slate-600">
+              <div className="mb-2 flex items-center justify-between text-sm text-[#c1c3ca]">
                 <span>Progress</span>
                 <span>{answeredCount}/{questions.length}</span>
               </div>
-              <Progress value={completion} className="h-2.5 bg-slate-200" />
+              <Progress value={completion} className="h-2.5 bg-[#34363f]" />
             </div>
             <div className="grid grid-cols-4 gap-2">
               {questions.map((question, index) => {
@@ -384,10 +384,10 @@ export function MockExamStudio() {
                     key={question.id}
                     type="button"
                     className={cn(
-                      "rounded-xl border px-3 py-2 text-sm transition",
-                      isCurrent && "border-slate-950 bg-slate-950 text-white",
-                      !isCurrent && isAnswered && "border-emerald-200 bg-emerald-50 text-emerald-900",
-                      !isCurrent && !isAnswered && "border-slate-200 bg-slate-50 text-slate-700",
+                      "rounded-md border px-3 py-2 text-sm transition",
+                      isCurrent && "border-primary bg-[#303449] text-white",
+                      !isCurrent && isAnswered && "border-[#547c65] bg-[#203329] text-[#a4d5ba]",
+                      !isCurrent && !isAnswered && "border-border bg-muted text-[#c1c3ca]",
                     )}
                     onClick={() => setCurrentIndex(index)}
                   >
@@ -399,27 +399,27 @@ export function MockExamStudio() {
                 );
               })}
             </div>
-            <Button variant="outline" className="w-full rounded-full" onClick={finishExam}>
+            <Button variant="outline" className="w-full rounded-md" onClick={finishExam}>
               Submit exam now
             </Button>
           </aside>
 
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge className="rounded-full bg-slate-950 text-white">Question {currentIndex + 1}</Badge>
-              <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+              <Badge className="rounded-md bg-[#303449] text-white">Question {currentIndex + 1}</Badge>
+              <Badge variant="outline" className="rounded-md border-border bg-card">
                 {mockExamTopicLabels[currentQuestion.topic].en}
               </Badge>
-              <Badge variant="outline" className="rounded-full border-slate-200 bg-white">
+              <Badge variant="outline" className="rounded-md border-border bg-card">
                 {currentQuestion.difficulty}
               </Badge>
             </div>
 
             {currentQuestion.scenario ? (
-              <BilingualCopy value={currentQuestion.scenario} containerClassName="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50/75 p-4" />
+              <BilingualCopy value={currentQuestion.scenario} containerClassName="mt-5 rounded-md border border-border bg-muted p-4" />
             ) : null}
 
-            <BilingualCopy value={currentQuestion.prompt} containerClassName="mt-5" className="text-xl font-medium text-slate-950" />
+            <BilingualCopy value={currentQuestion.prompt} containerClassName="mt-5" className="text-xl font-medium text-foreground" />
 
             <div className="mt-6 grid gap-3">
               {currentQuestion.options.map((option) => {
@@ -433,10 +433,10 @@ export function MockExamStudio() {
                     key={option.id}
                     type="button"
                     className={cn(
-                      "rounded-[1.5rem] border p-4 text-left transition",
+                      "rounded-md border p-4 text-left transition",
                       selected
-                        ? "border-slate-950 bg-slate-950 text-white"
-                        : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50",
+                        ? "border-primary bg-[#303449] text-white"
+                        : "border-border bg-card hover:border-border hover:bg-muted",
                     )}
                     onClick={() => {
                       if (currentQuestion.type === "multiple-select") {
@@ -457,7 +457,7 @@ export function MockExamStudio() {
                       <CircleDot className="mt-0.5 size-4 shrink-0" />
                       <div>
                         <div className="font-medium">{option.label.en}</div>
-                        <div className={cn("mt-1 text-sm", selected ? "text-white/75" : "text-slate-500")}>
+                        <div className={cn("mt-1 text-sm", selected ? "text-white/75" : "text-muted-foreground")}>
                           {option.label.fr}
                         </div>
                       </div>
@@ -468,16 +468,16 @@ export function MockExamStudio() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <Button variant="outline" className="rounded-full" onClick={() => toggleFlag(currentQuestion.id)}>
+              <Button variant="outline" className="rounded-md" onClick={() => toggleFlag(currentQuestion.id)}>
                 <Flag className="mr-2 size-4" />
                 {flagged.includes(currentQuestion.id) ? "Unmark review" : "Mark for review"}
               </Button>
               <div className="flex gap-3">
-                <Button variant="outline" className="rounded-full" onClick={() => setCurrentIndex((current) => Math.max(0, current - 1))} disabled={currentIndex === 0}>
+                <Button variant="outline" className="rounded-md" onClick={() => setCurrentIndex((current) => Math.max(0, current - 1))} disabled={currentIndex === 0}>
                   <ArrowLeft className="mr-2 size-4" />
                   Previous
                 </Button>
-                <Button className="rounded-full" onClick={() => setCurrentIndex((current) => Math.min(questions.length - 1, current + 1))}>
+                <Button className="rounded-md" onClick={() => setCurrentIndex((current) => Math.min(questions.length - 1, current + 1))}>
                   Next
                   <ArrowRight className="ml-2 size-4" />
                 </Button>
@@ -489,21 +489,21 @@ export function MockExamStudio() {
 
       {status === "finished" && result ? (
         <section className="space-y-6">
-          <article className="rounded-[2rem] border border-emerald-200 bg-emerald-50/85 p-6 shadow-[0_30px_80px_-48px_rgba(16,185,129,0.35)]">
+          <article className="rounded-md border border-[#547c65] bg-[#203329] p-6 shadow-none">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-emerald-900">
+                <div className="flex items-center gap-2 text-[#a4d5ba]">
                   <CheckCircle2 className="size-5" />
-                  <span className="text-sm font-semibold uppercase tracking-[0.24em]">Exam complete</span>
+                  <span className="text-sm font-semibold uppercase tracking-normal">Exam complete</span>
                 </div>
-                <h2 className="mt-3 text-3xl font-semibold text-slate-950">
+                <h2 className="mt-3 text-3xl font-semibold text-foreground">
                   {result.session.percent}% readiness on this attempt
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-slate-700">
+                <p className="mt-2 text-sm leading-6 text-[#c1c3ca]">
                   {result.session.score}/{result.session.maxScore} correct in {definition.title.en}. Use the review below to tighten weak domains.
                 </p>
               </div>
-              <div className="rounded-[1.5rem] border border-emerald-200 bg-white/80 p-4 text-sm text-slate-700">
+              <div className="rounded-md border border-[#547c65] bg-card p-4 text-sm text-[#c1c3ca]">
                 <div>Latest mode: {definition.title.en}</div>
                 <div className="mt-1">Flagged for review: {result.flagged.length}</div>
                 <div className="mt-1">Completed: {new Date(result.session.completedAt).toLocaleString()}</div>
@@ -515,25 +515,25 @@ export function MockExamStudio() {
                 .map(([topic, value]) => {
                   const percent = value.total > 0 ? Math.round((value.correct / value.total) * 100) : 0;
                   return (
-                    <div key={topic} className="rounded-2xl border border-white/70 bg-white/75 p-4">
-                      <div className="text-sm font-semibold text-slate-900">
+                    <div key={topic} className="rounded-md border border-border bg-card p-4">
+                      <div className="text-sm font-semibold text-foreground">
                         {mockExamTopicLabels[topic as keyof typeof mockExamTopicLabels]?.en ?? topic}
                       </div>
-                      <div className="mt-2 text-2xl font-semibold text-slate-950">{percent}%</div>
-                      <div className="mt-1 text-sm text-slate-500">{value.correct}/{value.total} correct</div>
+                      <div className="mt-2 text-2xl font-semibold text-foreground">{percent}%</div>
+                      <div className="mt-1 text-sm text-muted-foreground">{value.correct}/{value.total} correct</div>
                     </div>
                   );
                 })}
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button onClick={() => startExam(selectedMode)} className="rounded-full">Retake this exam</Button>
-              <Button variant="outline" className="rounded-full" onClick={() => setStatus("idle")}>Choose another mode</Button>
+              <Button onClick={() => startExam(selectedMode)} className="rounded-md">Retake this exam</Button>
+              <Button variant="outline" className="rounded-md" onClick={() => setStatus("idle")}>Choose another mode</Button>
             </div>
           </article>
 
-          <article className="rounded-[2rem] border border-white/70 bg-white/82 p-6 shadow-[0_30px_80px_-48px_rgba(15,23,42,0.4)] backdrop-blur-sm">
-            <h3 className="text-2xl font-semibold text-slate-950">Detailed review</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
+          <article className="rounded-md border border-border bg-card p-6 shadow-none">
+            <h3 className="text-2xl font-semibold text-foreground">Detailed review</h3>
+            <p className="mt-2 text-sm leading-6 text-[#c1c3ca]">
               This is where the feature becomes useful: every question teaches after scoring.
             </p>
             <Accordion className="mt-6">
@@ -545,41 +545,41 @@ export function MockExamStudio() {
                     <AccordionTrigger className="py-4">
                       <div className="pr-4">
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge className={cn("rounded-full", correct ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900")}>{correct ? "Correct" : "Review"}</Badge>
-                          <Badge variant="outline" className="rounded-full border-slate-200 bg-white">Q{index + 1}</Badge>
-                          <Badge variant="outline" className="rounded-full border-slate-200 bg-white">{mockExamTopicLabels[question.topic].en}</Badge>
+                          <Badge className={cn("rounded-md", correct ? "bg-[#203329] text-[#a4d5ba]" : "bg-[#362628] text-[#efb3ad]")}>{correct ? "Correct" : "Review"}</Badge>
+                          <Badge variant="outline" className="rounded-md border-border bg-card">Q{index + 1}</Badge>
+                          <Badge variant="outline" className="rounded-md border-border bg-card">{mockExamTopicLabels[question.topic].en}</Badge>
                         </div>
-                        <BilingualCopy value={question.prompt} containerClassName="mt-3" className="font-medium text-slate-900" />
+                        <BilingualCopy value={question.prompt} containerClassName="mt-3" className="font-medium text-foreground" />
                       </div>
                     </AccordionTrigger>
                     <AccordionContent>
-                      <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/75 p-4">
+                      <div className="space-y-4 rounded-md border border-border bg-muted p-4">
                         {question.scenario ? <BilingualCopy value={question.scenario} /> : null}
                         <div>
-                          <div className="text-sm font-semibold text-slate-900">Correct answer</div>
+                          <div className="text-sm font-semibold text-foreground">Correct answer</div>
                           <div className="mt-2 space-y-2">
                             {question.options
                               .filter((option) => question.correctOptionIds.includes(option.id))
                               .map((option) => (
-                                <div key={option.id} className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
+                                <div key={option.id} className="rounded-md border border-[#547c65] bg-[#203329] px-3 py-2 text-sm text-[#a4d5ba]">
                                   {option.label.en} / {option.label.fr}
                                 </div>
                               ))}
                           </div>
                         </div>
                         <div>
-                          <div className="text-sm font-semibold text-slate-900">Explanation</div>
+                          <div className="text-sm font-semibold text-foreground">Explanation</div>
                           <BilingualCopy value={question.explanation} containerClassName="mt-2" />
                         </div>
                         <div>
-                          <div className="text-sm font-semibold text-slate-900">Practical takeaway</div>
+                          <div className="text-sm font-semibold text-foreground">Practical takeaway</div>
                           <BilingualCopy value={question.takeaway} containerClassName="mt-2" />
                         </div>
                         <div>
-                          <div className="text-sm font-semibold text-slate-900">References</div>
+                          <div className="text-sm font-semibold text-foreground">References</div>
                           <div className="mt-2 flex flex-wrap gap-2">
                             {question.references.map((reference) => (
-                              <Badge key={reference.en} variant="outline" className="rounded-full border-slate-200 bg-white">
+                              <Badge key={reference.en} variant="outline" className="rounded-md border-border bg-card">
                                 {reference.en}
                               </Badge>
                             ))}
@@ -600,7 +600,7 @@ export function MockExamStudio() {
 
 function FeatureChip({ icon, label }: { icon: ReactNode; label: string }) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-700">
+    <div className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm text-[#c1c3ca]">
       {icon}
       <span>{label}</span>
     </div>
@@ -609,9 +609,9 @@ function FeatureChip({ icon, label }: { icon: ReactNode; label: string }) {
 
 function ExamMetaCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-slate-50/75 p-4">
-      <div className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">{label}</div>
-      <div className="mt-2 text-sm font-medium text-slate-900">{value}</div>
+    <div className="rounded-md border border-border bg-muted p-4">
+      <div className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">{label}</div>
+      <div className="mt-2 text-sm font-medium text-foreground">{value}</div>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -25,8 +26,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const mode = useSyncExternalStore<DisplayMode>(
     (callback) => subscribeToStorageKey(storageKeys.language, callback),
     readLanguageMode,
-    () => "dual",
+    () => "en",
   );
+
+  useEffect(() => { document.documentElement.lang = mode === "fr" ? "fr" : "en"; }, [mode]);
 
   function handleSetMode(nextMode: DisplayMode) {
     writeStorageValue(storageKeys.language, nextMode);
